@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Accountability Workflows – Building Robust, Reproducible State Analytic Workflows</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02b_internal_analysis.html" rel="next">
+<link href="./02_framing_and_approaches.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d5d78c9e45e9a5253a6059031ce5ea1b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_framing_and_approaches.html">Framing and Approaches</a></li><li class="breadcrumb-item"><a href="./02a_accountability.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accountability Workflows</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Robust, Reproducible State Analytic Workflows</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_vision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vision</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./02_framing_and_approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Framing and Approaches</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02a_accountability.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accountability Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02b_internal_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Internal State Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_ai_in_the_workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generative AI in the Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_a_transition_guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State Assessment Director — Transition Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_b_scaling_specs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State Summative Assessment Scaling Specifications — Grades 6–8 ELA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_c_state_of_franklin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">State of Franklin — School Accountability System</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-specification-as-the-backbone" id="toc-the-specification-as-the-backbone" class="nav-link active" data-scroll-target="#the-specification-as-the-backbone">The specification as the backbone</a></li>
+  <li><a href="#staging-the-calculation" id="toc-staging-the-calculation" class="nav-link" data-scroll-target="#staging-the-calculation">Staging the calculation</a></li>
+  <li><a href="#where-the-business-rules-live" id="toc-where-the-business-rules-live" class="nav-link" data-scroll-target="#where-the-business-rules-live">Where the business rules live</a></li>
+  <li><a href="#change-over-time" id="toc-change-over-time" class="nav-link" data-scroll-target="#change-over-time">Change over time</a></li>
+  <li><a href="#verifying-the-result" id="toc-verifying-the-result" class="nav-link" data-scroll-target="#verifying-the-result">Verifying the result</a></li>
+  <li><a href="#the-vendor-boundary" id="toc-the-vendor-boundary" class="nav-link" data-scroll-target="#the-vendor-boundary">The vendor boundary</a></li>
+  <li><a href="#applying-generative-ai" id="toc-applying-generative-ai" class="nav-link" data-scroll-target="#applying-generative-ai"><span class="header-section-number">2.1</span> Applying Generative AI</a>
+  <ul class="collapse">
+  <li><a href="#what-ai-can-help-with" id="toc-what-ai-can-help-with" class="nav-link" data-scroll-target="#what-ai-can-help-with">What AI can help with</a></li>
+  <li><a href="#cautions-specific-to-this-work" id="toc-cautions-specific-to-this-work" class="nav-link" data-scroll-target="#cautions-specific-to-this-work">Cautions specific to this work</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_framing_and_approaches.html">Framing and Approaches</a></li><li class="breadcrumb-item"><a href="./02a_accountability.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accountability Workflows</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-accountability" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accountability Workflows</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>An accountability calculation is, in one sense, the easiest analytic work to describe and the hardest to get wrong quietly. The steps are fixed in advance — assemble the inputs, compute each indicator, classify each one, identify the schools that need support and determine which of the already-identified may exit, and finalize the designations that go to the public. Chapter 1 named that pipeline. The question here is how to build it so that it produces the same defensible numbers every year, can be handed from one analyst to the next without loss, and can be reproduced under outside scrutiny. The short answer is that the work is organized around a single artifact — a written, maintained specification — and nearly everything that follows is about what that specification must capture and how to keep it honest as the system changes.</p>
+<p>First, a word on the federal frame, kept deliberately light. Under the Every Student Succeeds Act (ESSA), a state combines a handful of indicators — academic achievement, growth where the state measures it, graduation rates, progress toward English language proficiency, and a measure of school quality or student success — into school-level results, and uses those to identify schools for comprehensive support and improvement (CSI), for targeted support and improvement (TSI), and for additional targeted support where a particular student group is low-performing (ATSI). It also has to decide when an identified school has improved enough to exit. Those results reach the public through report cards and dashboards. That frame is the backdrop for everything below, not its subject. The approach is meant to hold whatever indicators a state has chosen and whatever rules it has written — the specifics are the state’s; the way of working is not.</p>
+<section id="the-specification-as-the-backbone" class="level3">
+<h3 class="anchored" data-anchor-id="the-specification-as-the-backbone">The specification as the backbone</h3>
+<p>If one practice separates reproducible accountability work from the fragile kind, it is this: the whole calculation lives in a written specification, and the code implements that specification rather than standing in for it. Code alone — however clean — answers the question <em>what does this program do</em>. It does not answer <em>what is the system supposed to do, and why</em>, and those are the questions an accountability program has to be able to answer, on demand and to skeptical readers.</p>
+<p>What belongs in such a document follows from that purpose. It opens with an overview that <em>is</em> the execution order — the stages in the sequence policy dictates, so that a reader sees the shape of the whole run before descending into any one step. It carries a glossary that ties every plain term to the database field that holds it, so that “full-year enrolled” or “economically disadvantaged” or “tested” means one specific, locatable thing rather than whatever each analyst assumed. And it keeps one place — <em>not</em> five — for the quantities the rest of the calculation refers back to: the subgroup codes, the minimum group size, the participation floor, the cut points that separate one classification from the next. Chapter 1 made the general case for defining shared quantities once and reusing them; in accountability, the specification is <em>where</em> they are defined, and the discipline is to point back to that one place everywhere, never to re-type a threshold into the script that happens to need it.</p>
+<p>The standard for whether a specification is good enough is concrete, and it is demanding. A specification is sufficient when someone with the right skills but no prior knowledge of the system could follow it and arrive at the same results — no shoulder-tapping, no tribal knowledge, no “ask the person who’s run it for years.” That standard is worth stating as a target precisely because it is hard to meet, and because meeting it pays a dividend Chapter 1 only gestured at: a document complete enough for a stranger to follow is also complete enough for a second team to follow independently, which is what makes the strongest form of verification — two implementations reconciled to agreement — possible at all.</p>
+<p>This internal specification is a different thing from whatever a state chooses to <em>publish</em>, and it helps to keep the two apart. A state’s public accountability documentation is written for different readers, and what it contains follows in large part from who it is meant to serve. Most of what states publish falls into one of three tiers — less a ranking of rigor than a description of audience and purpose.</p>
+<p><strong>Table 2.1 — What public accountability documentation specifies, by audience</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Primary audience</th>
+<th>What the public documentation specifies</th>
+<th>What it supports</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tier 1</strong></td>
+<td>Analysts and technical staff who build, run, and independently reproduce the system — and vendors at the handoff</td>
+<td>The full chain in a single technical document: the computation rules for each indicator, the cut points used to classify results, and the rules for identifying schools for support and exiting them. The most complete examples also include field-level data file layouts.</td>
+<td>Independent reproduction of the published results</td>
+</tr>
+<tr class="even">
+<td><strong>Tier 2</strong></td>
+<td>A mix — technical staff for the computations, program and compliance staff for the identification rules carried elsewhere</td>
+<td>Most of the chain, but spread across sources. At least one link — most often the identification and exit rules — lives in a separate document or in the state’s ESSA plan.</td>
+<td>Reproduction, once the pieces are assembled and reconciled</td>
+</tr>
+<tr class="odd">
+<td><strong>Tier 3</strong></td>
+<td>The public and policy stakeholders — families, district leaders, the press — who need to understand the system, not rebuild it</td>
+<td>The design and intent of the system: a methodology summary or the relevant portion of the ESSA plan, but not the step-by-step rules.</td>
+<td>A general understanding of how the system works</td>
+</tr>
+</tbody>
+</table>
+<p>The tiers describe public documentation, <em>not</em> the quality of the work behind it — and that distinction is the reason to be careful with them. A state whose public materials sit at Tier 3 is not necessarily doing less careful work; its step-by-step specification may simply be internal, written for the analysts who run the calculation rather than for a general audience. The specification this section argues for is that internal artifact. Whether a state then publishes all of it, some of it, or a summary is a separate decision — one driven by audience, and by what the state is prepared to maintain in public — but the calculation needs the complete version to exist <em>somewhere</em>, whoever ends up reading it.</p>
+</section>
+<section id="staging-the-calculation" class="level3">
+<h3 class="anchored" data-anchor-id="staging-the-calculation">Staging the calculation</h3>
+<p>With the specification in place, the calculation itself is the staged pipeline Chapter 1 described, now walked in the order accountability runs: assemble and validate the inputs, compute each indicator, classify each indicator against its cut rules, combine the classifications to identify schools and judge exit, and finalize the designations. The governing rule is the one from Chapter 1 — each stage’s output is the documented input to the next — and accountability is where it earns its keep, because the stages genuinely depend on one another in a fixed order, and nothing downstream can sensibly begin until its upstream inputs exist.</p>
+<p>It is easiest to see the sequence laid out from end to end.</p>
+<p><strong>Figure 2.1 — An end-to-end accountability calculation</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  IN\["Inputs&lt;br/&gt;state systems · vendor deliveries · prior-year outputs"]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  V{{"Validate on arrival"}}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  IND\["Compute indicators"]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  CLS\["Classify"]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  IDN\["Identify \&amp; exit"]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  FIN\["Finalize designations"]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  REV{{"Verify before release"}}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  OUT\["Outputs&lt;br/&gt;report cards \&amp; dashboards · tailored materials"]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  SPEC\["Governed by one written specification&lt;br/&gt;execution order · glossary → data fields · shared thresholds · exceptions registry"]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  IN --&gt; V --&gt; IND --&gt; CLS --&gt; IDN --&gt; FIN --&gt; REV --&gt; OUT</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  FIN -.-&gt;|feeds the next cycle| IN</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  SPEC -.-&gt;|documents every stage| IND</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  classDef io fill:#dce9ea,stroke:#9cc1c4,color:#13293d;</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  classDef gate fill:#e8c66b,stroke:#c9a23a,color:#13293d;</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  classDef stage fill:#0b6e73,stroke:#084a50,color:#ffffff;</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  classDef spec fill:#dce6d8,stroke:#9db592,color:#13293d;</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  class IN,OUT io;</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  class V,REV gate;</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  class IND,CLS,IDN,FIN stage;</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  class SPEC spec;</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  IN\["Inputs&lt;br/&gt;state systems · vendor deliveries · prior-year outputs"]
+  V{{"Validate on arrival"}}
+  IND\["Compute indicators"]
+  CLS\["Classify"]
+  IDN\["Identify \&amp; exit"]
+  FIN\["Finalize designations"]
+  REV{{"Verify before release"}}
+  OUT\["Outputs&lt;br/&gt;report cards \&amp; dashboards · tailored materials"]
+  SPEC\["Governed by one written specification&lt;br/&gt;execution order · glossary → data fields · shared thresholds · exceptions registry"]
+  IN --&gt; V --&gt; IND --&gt; CLS --&gt; IDN --&gt; FIN --&gt; REV --&gt; OUT
+  FIN -.-&gt;|feeds the next cycle| IN
+  SPEC -.-&gt;|documents every stage| IND
+  classDef io fill:#dce9ea,stroke:#9cc1c4,color:#13293d;
+  classDef gate fill:#e8c66b,stroke:#c9a23a,color:#13293d;
+  classDef stage fill:#0b6e73,stroke:#084a50,color:#ffffff;
+  classDef spec fill:#dce6d8,stroke:#9db592,color:#13293d;
+  class IN,OUT io;
+  class V,REV gate;
+  class IND,CLS,IDN,FIN stage;
+  class SPEC spec;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>A figure like this shows the trunk, not the branches, and the parts it simplifies are the parts that vary most across states. The step from indicators to a determination is drawn as per-indicator classifications combined into a result, but that is one mechanism among several — a state may instead weight its indicators into a single composite score and cut that, sometimes after an earlier step the figure folds away, in which each school is assigned a configuration or grade band that sets which rules and comparisons apply. Read the stage, then, as standing for whatever path a state takes from indicators to a school result. The single lane also runs on one clock, whereas the work often runs on two: indicators and report cards are produced every year, but identification may run on a multi-year cycle, leaving the identify-and-exit stage dormant in the years between. And the non-standard cases — small schools, feeder schools, alternative-school frameworks, schools reviewed by hand — take their own routes around this trunk. What the figure gives is the shared skeleton the federal frame guarantees; the variation lives in the joints.</p>
+<p>Two features of the accountability case are worth drawing out. The first is provenance, which Chapter 1 introduced as a general practice and which accountability makes close to non-negotiable: every field in a stage’s output should carry a short note on where it came from — lifted from a named input, or produced by a particular rule — so that <em>every number in a final designation traces back to either a source or a step</em>. When a district questions a classification, and a district eventually will, the difference between an afternoon and a week is whether the number can be followed back through the stages or has to be reconstructed from memory.</p>
+<p>The second is a wrinkle specific to this work: the system’s inputs include its own past. Identifying schools for support, and especially determining when a school may exit, depends on prior years’ statuses — a school exits only after meeting the exit criteria across a defined window, which means last year’s and the year before’s designations are <em>inputs</em> to this year’s run. A reproducible accountability workflow has to treat its prior outputs as first-class inputs, stored and documented as carefully as any vendor file, because a year that cannot be rebuilt is not only a gap in the record — it is a missing input to the next year’s calculation.</p>
+</section>
+<section id="where-the-business-rules-live" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-business-rules-live">Where the business rules live</h3>
+<p>Underneath the stages sits the part of the system that does the most work and causes the most trouble: the business rules. These are the decisions that turn raw records into reported results — which students and schools count and which are excluded; how duplicate and conflicting records are resolved; the minimum number of students a group must have before its result is reported at all, and how a result is suppressed when the group is too small; the special handling for small schools and for feeder schools that send their students on before a tested grade; and the windows and cadence that govern when schools are identified and when they may exit. Chapter 1 made the point that every such rule <em>changes the number a school receives</em>, which is exactly why none of them can live only in someone’s understanding of how the calculation “basically works.”</p>
+<p>The thresholds themselves vary from state to state, and that variation is the reason to treat them as parameters rather than constants. One state suppresses any group with fewer than ten tested students; another draws the line at twenty. One adjusts a proficiency rate when participation falls below ninety-five percent and caps the reported value; another sets its support-identification cut at the fifth percentile of Title I schools, or flags a high school for support at a graduation rate at or below a stated figure. The specific numbers are the state’s policy, and the workflow’s job is not to bless any particular value but to make each one <em>visible and changeable in one place</em> — so that when policy moves the line, as policy does, the change is a single edit to a named parameter rather than a search through the code for every script that hard-coded the old value. The discipline, in a phrase, is to isolate the rules rather than bury them: name them, gather the shared ones where the specification can point to them, and never let a consequential decision hide inside the body of a routine where the next analyst will not think to look.</p>
+</section>
+<section id="change-over-time" class="level3">
+<h3 class="anchored" data-anchor-id="change-over-time">Change over time</h3>
+<p>No accountability system stands still, and the workflow has to absorb change without losing the ability to reproduce what came before. Some of the change is annual and small — a refreshed set of targets, an updated file layout — and Chapter 1’s remedies apply directly: pull the year-specific logic to where it can be seen, with purpose, parameters, and year guards at the head of each script, and keep a maintained record of what changed this year and why. The point bears repeating only because it is so easy to skip under deadline: the year that is not isolated is the year that quietly contaminates the next.</p>
+<p>Two cases deserve particular care. The first is the manual intervention — the hold, the hard-coded override — that every mature system eventually accumulates, and that Chapter 1 named as one of the costliest failure modes when it goes unexplained. Each such intervention may be entirely justified; the danger is never the exception itself but the <em>unexplained</em> exception, the number no one can account for and no one is willing to touch. The defense is the standing registry Chapter 1 described — each override an explicit, reason-stamped entry rather than a silent edit — and accountability is precisely the setting where that registry stops being good hygiene and becomes the thing that lets a state defend a result it cannot otherwise explain.</p>
+<p>The second is comparability. A reproducible workflow makes it possible to ask whether this year’s number means the same thing as last year’s, but it does not answer the question on its own — and the answer matters most exactly when something underneath has moved. A change in the assessment scale is the clearest example: when the scale shifts, this year’s scores are not directly comparable to last year’s until they are mapped through a concordance (a table relating the old scale to the new), and a workflow that builds that concordance into its inputs — as Chapter 1’s grain-size table showed at the level of a single record — turns a mid-stream scale change from a broken run into a handled case. Treating comparability as something the workflow must support, not something it can assume, is part of building for change rather than merely surviving it.</p>
+</section>
+<section id="verifying-the-result" class="level3">
+<h3 class="anchored" data-anchor-id="verifying-the-result">Verifying the result</h3>
+<p>However carefully a calculation is specified and built, it has to be checked, and the right amount of checking is scaled to the stakes. For the lower-stakes pieces, the checks Chapter 1 described suffice: validation on arrival, inline bounds-checks that warn when a metric falls outside its expected range while the run is still going, and a quality-assurance summary the team can watch. Accountability sits at the high-stakes end, and there the strongest check available is independent reproduction — two analysts, or two teams, implementing the computations separately and reconciling their results. That check is possible <em>only</em> because the specification is complete enough for both to follow it to the same place; the rigor of the verification is a dividend of the rigor of the spec.</p>
+<p>What it takes for two implementations to “agree” is worth being precise about, because the obvious answer — that every number match exactly — is not quite the right one. Exact agreement is the ideal, but ordinary differences in software, settings, and rounding can produce small discrepancies between two honest implementations, and insisting on bit-for-bit identity tends to push replicators toward comparing code, which quietly defeats the independence that gave the check its value. A more useful standard asks whether the discrepancies <em>matter</em> — whether, played out through classification and identification, any school’s designation actually changes. If two implementations disagree in the third decimal of a rate but not in a single school’s classification or exit status, the disagreement is tolerable; if a difference that small flips a designation, it is not. Agreement is defined, in other words, at the level of the decisions the system makes, not the digits it carries.</p>
+<p>One caution belongs here, and it is the kind that tends to be learned the hard way. Two independent implementations agreeing is strong evidence, but it is <em>not</em> proof that the result is correct — both can faithfully implement the same misunderstanding, or the same case the design never anticipated. A complete check therefore includes a step that no amount of matching replaces: a reasonableness review, a deliberately macro look at the results that asks whether they make sense — whether the patterns across years, grades, and groups are explicable, and whether anything is surprising in a way that demands an explanation. The premise of that review is simply that someone in the field — the press, a district, an advocate — <em>will</em> look at the results through the same lens, and it is better for the state to have looked first.</p>
+</section>
+<section id="the-vendor-boundary" class="level3">
+<h3 class="anchored" data-anchor-id="the-vendor-boundary">The vendor boundary</h3>
+<p>A last concern runs along the seam where the agency’s workflow meets its vendors. Chapter 1 located the SEA <em>downstream</em> of its assessment vendors, and the point is worth restating in the accountability context: the workflow’s job is not to produce the scores but to take them in cleanly, alongside everything from the state’s own systems and its prior outputs. The hazard is not the vendor’s internal work — that is outside this book’s scope — but the handoff itself: a file layout that changed without notice, an assumption about a code that one side recorded and the other did not, a scale revision that announces itself only when a report comes out wrong. The defenses are the ordinary ones, applied at the point of ingest rather than discovered downstream: a documented intake for each delivery, validation against stated rules using the load and validity flags the vendor provides, and a concordance ready for the scale changes that will eventually come. Built this way, the boundary is something the workflow crosses on purpose, not something it trips over.</p>
+<p>None of this is easy, and it would be dishonest to suggest a state can stand up a fully specified, independently reproduced accountability calculation in a single cycle. But the pieces are familiar and the order is forgiving: a specification that starts as a scaffold and fills in over time; thresholds pulled into one place; an exceptions registry that begins the first time someone records <em>why</em>; a second pair of eyes on the highest-stakes numbers before they go out. Each is a step Chapter 1’s gradual path would recognize, and each makes the next one cheaper. Accountability is the most demanding case in this book precisely because the stakes are real and public — which is also why it is the case where this way of working repays the effort most plainly.</p>
+<p>The next part turns from the rule-bound work of accountability to the more open-ended analysis a state does for its own understanding and for the field — work that looks, at first, far less amenable to a reproducible pipeline, and turns out to be more amenable than it looks.</p>
+</section>
+<section id="applying-generative-ai" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="applying-generative-ai"><span class="header-section-number">2.1</span> Applying Generative AI</h2>
+<p>Chapter 1 set out where generative AI belongs in this work and where it does not — in building and maintaining a workflow, never in the path that runs each year to produce official results, and always under human review against an authoritative source. This section takes that principle into accountability work, where the concrete uses are easiest to see once those guardrails are in place.</p>
+<section id="what-ai-can-help-with" class="level3">
+<h3 class="anchored" data-anchor-id="what-ai-can-help-with">What AI can help with</h3>
+<p><strong>Drafting and stress-testing the architecture.</strong> AI does not design an accountability system. The design comes from policy — the state’s theory of action, its approved plan, the indicators and rules its stakeholders have agreed to. What a model can do is help draft the architecture that implements that design, and probe it for gaps. Hand it the input, process, and output structure and the state’s requirements, and ask it to propose a decomposition: name the inputs and outputs of each stage, list the categories of business rule, and flag where the requirements are silent. The value is not that the model gets the architecture right — it is that it produces a complete first draft in minutes and surfaces the gaps a human then has to resolve. It is not the architect, but a fast and tireless drafter and critic of the architecture you specify.</p>
+<p><strong>Moving between specification and code.</strong> This is where the tool is most useful, and it runs in both directions. From a written business rule, a model can draft the R or SQL that implements it — faster than starting from an empty file, and revealing in a way an empty file is not. Consider a single rule: if the specification does not say how to handle a tie, a missing score, or a school with an unusual grade configuration, the model will either ask or guess, and either way the omission becomes visible. A vague specification produces visibly arbitrary code, which sends you back to tighten the specification. The tool rewards states that have written things down and exposes states that have not.</p>
+<p>The other direction is, for many states, the more valuable one. A great deal of accountability code is inherited — written by someone who has since moved on, lightly documented, and trusted mainly because it has run without complaint for years. Hand that code to a model and ask for a plain-language account of what it does, and you have a draft specification for code that never had one. For the perennial problem of staff turnover, that is a genuine advantage: the knowledge locked inside a script becomes a document a new analyst can read. The caution travels with the use — the model’s reading of code is itself fallible, so its draft specification has to be checked against what the code actually does, by running it and inspecting the outputs, rather than trusted because it reads cleanly. The specification remains the authority; the code is tested against it.</p>
+<p><strong>Parsing documents to recover context.</strong> Across a year of accountability work, the relevant context is scattered: the current plan, prior-year specifications, business-rule manuals, vendor file layouts, statute, and last year’s issues log. A model can read across that material and answer questions that would otherwise take an afternoon of searching — where the minimum <em>n</em>-size is defined, what changed in the graduation-rate calculation between two versions, where two documents that are supposed to agree quietly disagree. This is useful when onboarding a new staff member, and useful for an annual kickoff meeting, where the goal is to get everyone to a shared understanding of what the system actually specifies. The same capability can help survey how other states have published their own specifications (the subject of Appendix E). The limits are the general ones from Chapter 1: confidential documents should not be sent to a service the agency does not control, and the model’s summaries are starting points for verification, not citations — use it to find where something is defined, then read the definition yourself.</p>
+<p><strong>Building differentiated supports and reports.</strong> Programmatic documents make it possible to produce, from one set of results, materials framed for different readers — parents, school leaders, policymakers, advocates. The numbers are identical across all of them; only the explanation differs. AI can draft the audience-specific narrative — the framing, the plain-language gloss, the “what this means for you” — that a person then reviews line by line. The same approach extends to reading level and translation: drafts in several languages, each one human-reviewed, because a mistranslated accountability result is a real harm rather than a typo. The line to hold is the one from Chapter 1, in concrete form: AI may shape <em>how</em> a result is explained; it may never determine <em>what</em> the result is. The figures come from the pipeline, never from the model.</p>
+<p><strong>Other uses, in the same spirit.</strong> A model can draft test cases and reasonableness-review checklists for a reviewer to refine; flag anomalies in a run for a human to follow up on — surfacing, not deciding; draft documentation, change logs, and onboarding material; and help a reviewer put into words why a result looks wrong. The pattern is always the same: the model drafts, translates, parses, and surfaces; a person verifies, decides, and signs off.</p>
+</section>
+<section id="cautions-specific-to-this-work" class="level3">
+<h3 class="anchored" data-anchor-id="cautions-specific-to-this-work">Cautions specific to this work</h3>
+<p>The general cautions — reproducibility, fabrication, the protection of student data, and where accountability for a result finally rests — are set out in Chapter 1 and apply here without exception. Two points bear restating in the accountability context, because the stakes are concentrated there.</p>
+<p>The first is the boundary of decisions. AI assists drafting, translation, parsing, and review; it does not make the consequential calls. Which schools are identified, and why, must be produced by specified, tested rules and confirmed by people who answer for them — never delegated to a model, however convenient. The second is the handling of data: the safe uses above run on code, specifications, and documentation, not on student-level accountability files, which stay out of any service the agency does not control. Most of the value here is available without exposing a single student record.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./02_framing_and_approaches.html" class="pagination-link" aria-label="Framing and Approaches">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Framing and Approaches</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02b_internal_analysis.html" class="pagination-link" aria-label="Internal State Analysis">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Internal State Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

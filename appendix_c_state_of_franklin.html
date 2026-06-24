@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A — State of Franklin — School Accountability System – Building Robust, Reproducible State Analytic Workflows</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendix_b_scaling_specs.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d5d78c9e45e9a5253a6059031ce5ea1b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix_a_transition_guide.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix_c_state_of_franklin.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">State of Franklin — School Accountability System</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Robust, Reproducible State Analytic Workflows</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_vision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vision</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./02_framing_and_approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Framing and Approaches</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02a_accountability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accountability Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02b_internal_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Internal State Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_ai_in_the_workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generative AI in the Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_a_transition_guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State Assessment Director — Transition Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_b_scaling_specs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State Summative Assessment Scaling Specifications — Grades 6–8 ELA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_c_state_of_franklin.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">State of Franklin — School Accountability System</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#purpose-and-scope" id="toc-purpose-and-scope" class="nav-link active" data-scroll-target="#purpose-and-scope"><span class="header-section-number">A.1</span> 1. Purpose and scope</a></li>
+  <li><a href="#system-design-summary" id="toc-system-design-summary" class="nav-link" data-scroll-target="#system-design-summary"><span class="header-section-number">A.2</span> 2. System design summary</a></li>
+  <li><a href="#defined-terms" id="toc-defined-terms" class="nav-link" data-scroll-target="#defined-terms"><span class="header-section-number">A.3</span> 3. Defined terms</a></li>
+  <li><a href="#document-control" id="toc-document-control" class="nav-link" data-scroll-target="#document-control"><span class="header-section-number">A.4</span> 4. Document control</a></li>
+  <li><a href="#input-file-specifications" id="toc-input-file-specifications" class="nav-link" data-scroll-target="#input-file-specifications"><span class="header-section-number">A.5</span> 5. Input file specifications</a>
+  <ul class="collapse">
+  <li><a href="#master-school-list-msl" id="toc-master-school-list-msl" class="nav-link" data-scroll-target="#master-school-list-msl">5.1 Master School List (MSL)</a></li>
+  <li><a href="#student-assessment-file-saf" id="toc-student-assessment-file-saf" class="nav-link" data-scroll-target="#student-assessment-file-saf">5.2 Student Assessment File (SAF)</a></li>
+  <li><a href="#graduation-cohort-file-gcf" id="toc-graduation-cohort-file-gcf" class="nav-link" data-scroll-target="#graduation-cohort-file-gcf">5.3 Graduation Cohort File (GCF)</a></li>
+  <li><a href="#input-validation-and-exception-handling" id="toc-input-validation-and-exception-handling" class="nav-link" data-scroll-target="#input-validation-and-exception-handling">5.4 Input validation and exception handling</a></li>
+  <li><a href="#enrollment-file-enr" id="toc-enrollment-file-enr" class="nav-link" data-scroll-target="#enrollment-file-enr">5.5 Enrollment File (ENR)</a></li>
+  </ul></li>
+  <li><a href="#constructing-the-analytic-record" id="toc-constructing-the-analytic-record" class="nav-link" data-scroll-target="#constructing-the-analytic-record"><span class="header-section-number">A.6</span> 6. Constructing the analytic record</a></li>
+  <li><a href="#indicator-academic-achievement" id="toc-indicator-academic-achievement" class="nav-link" data-scroll-target="#indicator-academic-achievement"><span class="header-section-number">A.7</span> 7. Indicator: Academic Achievement</a>
+  <ul class="collapse">
+  <li><a href="#input" id="toc-input" class="nav-link" data-scroll-target="#input">7.1 Input</a></li>
+  <li><a href="#process" id="toc-process" class="nav-link" data-scroll-target="#process">7.2 Process</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output">7.3 Output</a></li>
+  <li><a href="#edge-cases" id="toc-edge-cases" class="nav-link" data-scroll-target="#edge-cases">7.4 Edge cases</a></li>
+  <li><a href="#worked-example-franklin-high-school-school_id-410071" id="toc-worked-example-franklin-high-school-school_id-410071" class="nav-link" data-scroll-target="#worked-example-franklin-high-school-school_id-410071">7.5 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</a></li>
+  </ul></li>
+  <li><a href="#indicator-four-year-graduation-rate" id="toc-indicator-four-year-graduation-rate" class="nav-link" data-scroll-target="#indicator-four-year-graduation-rate"><span class="header-section-number">A.8</span> 8. Indicator: Four-Year Graduation Rate</a>
+  <ul class="collapse">
+  <li><a href="#input-1" id="toc-input-1" class="nav-link" data-scroll-target="#input-1">8.1 Input</a></li>
+  <li><a href="#process-1" id="toc-process-1" class="nav-link" data-scroll-target="#process-1">8.2 Process</a></li>
+  <li><a href="#output-1" id="toc-output-1" class="nav-link" data-scroll-target="#output-1">8.3 Output</a></li>
+  <li><a href="#edge-cases-1" id="toc-edge-cases-1" class="nav-link" data-scroll-target="#edge-cases-1">8.4 Edge cases</a></li>
+  <li><a href="#worked-example-franklin-high-school-school_id-410071-1" id="toc-worked-example-franklin-high-school-school_id-410071-1" class="nav-link" data-scroll-target="#worked-example-franklin-high-school-school_id-410071-1">8.5 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</a></li>
+  </ul></li>
+  <li><a href="#indicators-not-played-out-in-this-excerpt" id="toc-indicators-not-played-out-in-this-excerpt" class="nav-link" data-scroll-target="#indicators-not-played-out-in-this-excerpt"><span class="header-section-number">A.9</span> 9. Indicators not played out in this excerpt</a></li>
+  <li><a href="#classification" id="toc-classification" class="nav-link" data-scroll-target="#classification"><span class="header-section-number">A.10</span> 10. Classification</a>
+  <ul class="collapse">
+  <li><a href="#input-2" id="toc-input-2" class="nav-link" data-scroll-target="#input-2">10.1 Input</a></li>
+  <li><a href="#process-2" id="toc-process-2" class="nav-link" data-scroll-target="#process-2">10.2 Process</a></li>
+  <li><a href="#output-2" id="toc-output-2" class="nav-link" data-scroll-target="#output-2">10.3 Output</a></li>
+  <li><a href="#worked-example-franklin-high-school-school_id-410071-2" id="toc-worked-example-franklin-high-school-school_id-410071-2" class="nav-link" data-scroll-target="#worked-example-franklin-high-school-school_id-410071-2">10.4 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</a></li>
+  </ul></li>
+  <li><a href="#identification" id="toc-identification" class="nav-link" data-scroll-target="#identification"><span class="header-section-number">A.11</span> 11. Identification</a>
+  <ul class="collapse">
+  <li><a href="#input-3" id="toc-input-3" class="nav-link" data-scroll-target="#input-3">11.1 Input</a></li>
+  <li><a href="#process-3" id="toc-process-3" class="nav-link" data-scroll-target="#process-3">11.2 Process</a></li>
+  <li><a href="#output-3" id="toc-output-3" class="nav-link" data-scroll-target="#output-3">11.3 Output</a></li>
+  <li><a href="#worked-example-franklin-high-school-school_id-410071-3" id="toc-worked-example-franklin-high-school-school_id-410071-3" class="nav-link" data-scroll-target="#worked-example-franklin-high-school-school_id-410071-3">11.4 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</a></li>
+  </ul></li>
+  <li><a href="#second-worked-example-birchwood-high-school-school_id-410412" id="toc-second-worked-example-birchwood-high-school-school_id-410412" class="nav-link" data-scroll-target="#second-worked-example-birchwood-high-school-school_id-410412"><span class="header-section-number">A.12</span> 12. Second worked example — Birchwood High School (<code>SCHOOL_ID</code> 410412)</a></li>
+  <li><a href="#production-calendar-and-roles" id="toc-production-calendar-and-roles" class="nav-link" data-scroll-target="#production-calendar-and-roles"><span class="header-section-number">A.13</span> 13. Production calendar and roles</a>
+  <ul class="collapse">
+  <li><a href="#roles" id="toc-roles" class="nav-link" data-scroll-target="#roles">13.1 Roles</a></li>
+  <li><a href="#production-calendar" id="toc-production-calendar" class="nav-link" data-scroll-target="#production-calendar">13.2 Production calendar</a></li>
+  <li><a href="#sequencing-rules" id="toc-sequencing-rules" class="nav-link" data-scroll-target="#sequencing-rules">13.3 Sequencing rules</a></li>
+  </ul></li>
+  <li><a href="#appendix.-end-to-end-trace-franklin-high-school-school_id-410071" id="toc-appendix.-end-to-end-trace-franklin-high-school-school_id-410071" class="nav-link" data-scroll-target="#appendix.-end-to-end-trace-franklin-high-school-school_id-410071"><span class="header-section-number">A.14</span> Appendix. End-to-end trace, Franklin High School (<code>SCHOOL_ID</code> 410071)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix_a_transition_guide.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix_c_state_of_franklin.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">State of Franklin — School Accountability System</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Appendix A — State of Franklin — School Accountability System</h1>
+<p class="subtitle lead">Implementation Specification (Worked Excerpt), SY 2025–26</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p><strong>Synthetic document.</strong> The State of Franklin is fictional. All school and district identifiers, counts, cut scores, thresholds, and results below are invented for illustration. This is a worked excerpt, not a complete system specification: it plays out two indicators end to end and is silent on the rest except where their outputs feed the classification example.</p>
+</blockquote>
+<section id="purpose-and-scope" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="purpose-and-scope"><span class="header-section-number">A.1</span> 1. Purpose and scope</h2>
+<p>This document specifies how the Franklin Department of Education (FDE) computes annual school accountability results from input data through summative rating and federal identification. It is written to be executed: an analyst with the prerequisite skills and the input files described in Section 5 should be able to reproduce the results without further instruction.</p>
+<p>This excerpt plays out, at full implementation detail, the Academic Achievement indicator (Section 7) and the Four-Year Graduation Rate indicator (Section 8), together with the shared data foundation they draw on (Sections 5–6), the classification step that consumes their output (Section 10), and the identification step that consumes the classification (Section 11). The remaining indicators — Academic Growth, Progress in English Language Proficiency, and Chronic Absenteeism — are specified in the full system document and are represented here only as named inputs to Section 10 (Section 9). Input validation and exception handling for the input files are specified in Section 5.4, and the production calendar and roles — the operational layer — in Section 13. Two schools are carried through the worked examples: Franklin High School, which follows the clean path, and Birchwood High School (Section 12), which exercises the edge cases — a suppressed indicator and weight rescaling, a graduation cohort combined to reach minimum N, and identification through the graduation-rate floor.</p>
+</section>
+<section id="system-design-summary" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="system-design-summary"><span class="header-section-number">A.2</span> 2. System design summary</h2>
+<p>Franklin scores each school on a set of indicators, converts each indicator to a 0–100 indicator score, and combines the indicator scores into a single Accountability Index (0–100) using level-specific weights. The index determines a five-star summative rating and feeds federal identification.</p>
+<p><strong>Indicators and weights by school level.</strong> Weights sum to 1.00 within each level.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Elementary/Middle</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Academic Achievement (ELA + Math)</td>
+<td>0.30</td>
+<td>0.35</td>
+</tr>
+<tr class="even">
+<td>Academic Growth (ELA + Math SGP)</td>
+<td>0.35</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Four-Year Graduation Rate</td>
+<td>—</td>
+<td>0.35</td>
+</tr>
+<tr class="even">
+<td>Progress in English Language Proficiency</td>
+<td>0.15</td>
+<td>0.15</td>
+</tr>
+<tr class="odd">
+<td>Chronic Absenteeism</td>
+<td>0.20</td>
+<td>0.15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summative rating cut points</strong> (applied to the Accountability Index):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Rating</th>
+<th>Accountability Index</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>★★★★★</td>
+<td>Index ≥ 80.0</td>
+</tr>
+<tr class="even">
+<td>★★★★</td>
+<td>67.0 ≤ Index &lt; 80.0</td>
+</tr>
+<tr class="odd">
+<td>★★★</td>
+<td>54.0 ≤ Index &lt; 67.0</td>
+</tr>
+<tr class="even">
+<td>★★</td>
+<td>41.0 ≤ Index &lt; 54.0</td>
+</tr>
+<tr class="odd">
+<td>★</td>
+<td>Index &lt; 41.0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defined-terms" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="defined-terms"><span class="header-section-number">A.3</span> 3. Defined terms</h2>
+<ul>
+<li><strong>FAY (full academic year).</strong> A student is FAY at a school if enrolled on or before the first day of the spring testing window and continuously enrolled through the test administration date, with no enrollment gap exceeding 10 consecutive school days.</li>
+<li><strong>Proficient.</strong> A performance level of 3 or 4 on a Franklin summative assessment.</li>
+<li><strong>Eligible to test.</strong> Enrolled in a tested grade on the first day of the spring testing window, not exited before the test administration date.</li>
+<li><strong>Minimum N.</strong> The minimum count of included students or cohort members required to calculate an indicator: <strong>10</strong>.</li>
+<li><strong>ACGR.</strong> Adjusted cohort graduation rate.</li>
+<li><strong>CSI / TSI / ATSI.</strong> Comprehensive, Targeted, and Additional Targeted Support and Improvement, as defined under the Every Student Succeeds Act.</li>
+</ul>
+</section>
+<section id="document-control" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="document-control"><span class="header-section-number">A.4</span> 4. Document control</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Owner</th>
+<th>Summary of change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>2026-06-15</td>
+<td>FDE, Office of Accountability</td>
+<td>Initial worked excerpt: Achievement and Graduation indicators, shared foundation, classification, identification.</td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>2026-06-23</td>
+<td>FDE, Office of Accountability</td>
+<td>Edge-case pass: enrollment spells, mobile and FAY-at-no-school students, school level and indicator applicability, school continuity; indicator, classification, and identification edge cases.</td>
+</tr>
+<tr class="odd">
+<td>1.2</td>
+<td>2026-06-23</td>
+<td>FDE, Office of Accountability</td>
+<td>Added second worked example (Birchwood High School): indicator suppression and weight rescaling, combined graduation cohort, CSI identification through the graduation-rate floor.</td>
+</tr>
+<tr class="even">
+<td>1.3</td>
+<td>2026-06-23</td>
+<td>FDE, Office of Accountability</td>
+<td>Validation pass: input field, code-list, within-record, referential, key, enrollment-coherence, reconciliation, and plausibility checks; severity and disposition rules; exceptions log contents (Section 5.4).</td>
+</tr>
+<tr class="odd">
+<td>1.4</td>
+<td>2026-06-23</td>
+<td>FDE, Office of Accountability</td>
+<td>Calendar-and-roles pass: roles and responsibilities, the production calendar, and sequencing rules; assigns waiver authority and validation timing deferred from Section 5.4 (Section 13).</td>
+</tr>
+<tr class="even">
+<td>1.5</td>
+<td>2026-06-23</td>
+<td>FDE, Office of Accountability</td>
+<td>Added the Enrollment File layout (Section 5.5), the source for full-academic-year determination and attribution; closed the dangling reference in Section 5.4, rule 8.</td>
+</tr>
+</tbody>
+</table>
+<p>The Office of Accountability owns this specification and is responsible for versioning. No result is reported except from a numbered, dated version of this document.</p>
+</section>
+<section id="input-file-specifications" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="input-file-specifications"><span class="header-section-number">A.5</span> 5. Input file specifications</h2>
+<p>Four input files underlie this excerpt. The Master School List, Student Assessment File, and Graduation Cohort File (5.1–5.3) feed the indicators played out here; the Enrollment File (5.5) underlies full-academic-year determination and attribution. Section 5.4 specifies how all four are validated. Each row of each file is one record at the stated grain. Field types: <code>char(n)</code> fixed-width text, <code>int</code> integer, <code>dec(a.b)</code> decimal, <code>date</code> (YYYY-MM-DD), <code>code</code> (closed value list).</p>
+<section id="master-school-list-msl" class="level3">
+<h3 class="anchored" data-anchor-id="master-school-list-msl">5.1 Master School List (MSL)</h3>
+<p>One record per school. Authoritative source for school identity, level, and Title I status.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+<th>Type</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SCHOOL_ID</code></td>
+<td>State school identifier</td>
+<td>char(6)</td>
+<td>6 digits</td>
+</tr>
+<tr class="even">
+<td><code>SCHOOL_NAME</code></td>
+<td>School name</td>
+<td>char(60)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>DISTRICT_ID</code></td>
+<td>State district identifier</td>
+<td>char(4)</td>
+<td>4 digits</td>
+</tr>
+<tr class="even">
+<td><code>SCHOOL_LEVEL</code></td>
+<td>Level for weighting</td>
+<td>code</td>
+<td><code>E</code> (elem/middle), <code>H</code> (high)</td>
+</tr>
+<tr class="odd">
+<td><code>TITLE_I</code></td>
+<td>Title I status</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+<tr class="even">
+<td><code>ENROLL_OCT1</code></td>
+<td>Enrollment on October 1</td>
+<td>int</td>
+<td>≥ 0</td>
+</tr>
+<tr class="odd">
+<td><code>ACTIVE</code></td>
+<td>School active this year</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="student-assessment-file-saf" class="level3">
+<h3 class="anchored" data-anchor-id="student-assessment-file-saf">5.2 Student Assessment File (SAF)</h3>
+<p>One record per student × subject. Source for Academic Achievement and participation.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+<th>Type</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>STUDENT_ID</code></td>
+<td>State student identifier</td>
+<td>char(10)</td>
+<td>10 digits</td>
+</tr>
+<tr class="even">
+<td><code>SCHOOL_ID</code></td>
+<td>School of test attribution</td>
+<td>char(6)</td>
+<td>matches MSL</td>
+</tr>
+<tr class="odd">
+<td><code>SUBJECT</code></td>
+<td>Tested subject</td>
+<td>code</td>
+<td><code>ELA</code>, <code>MATH</code></td>
+</tr>
+<tr class="even">
+<td><code>GRADE</code></td>
+<td>Tested grade</td>
+<td>code</td>
+<td><code>03</code>–<code>08</code>, <code>HS</code></td>
+</tr>
+<tr class="odd">
+<td><code>TEST_STATUS</code></td>
+<td>Outcome of testing</td>
+<td>code</td>
+<td><code>T</code> (tested, valid score), <code>NT</code> (not tested), <code>ME</code> (medical exemption), <code>INV</code> (invalidated)</td>
+</tr>
+<tr class="even">
+<td><code>PERF_LEVEL</code></td>
+<td>Performance level</td>
+<td>code</td>
+<td><code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, blank if not <code>T</code></td>
+</tr>
+<tr class="odd">
+<td><code>SCALE_SCORE</code></td>
+<td>Scale score</td>
+<td>int</td>
+<td>blank if not <code>T</code></td>
+</tr>
+<tr class="even">
+<td><code>FAY_FLAG</code></td>
+<td>Full academic year at this school</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+<tr class="odd">
+<td><code>EL_STATUS</code></td>
+<td>English learner status</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code>, <code>EX</code> (exited, monitored)</td>
+</tr>
+<tr class="even">
+<td><code>SWD_FLAG</code></td>
+<td>Student with disability</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+<tr class="odd">
+<td><code>ECD_FLAG</code></td>
+<td>Economically disadvantaged</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="graduation-cohort-file-gcf" class="level3">
+<h3 class="anchored" data-anchor-id="graduation-cohort-file-gcf">5.3 Graduation Cohort File (GCF)</h3>
+<p>One record per cohort member. Source for the Four-Year Graduation Rate.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+<th>Type</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>STUDENT_ID</code></td>
+<td>State student identifier</td>
+<td>char(10)</td>
+<td>10 digits</td>
+</tr>
+<tr class="even">
+<td><code>SCHOOL_ID</code></td>
+<td>School of cohort attribution</td>
+<td>char(6)</td>
+<td>matches MSL</td>
+</tr>
+<tr class="odd">
+<td><code>COHORT_YEAR</code></td>
+<td>Year of first-time grade 9 entry</td>
+<td>int</td>
+<td>YYYY</td>
+</tr>
+<tr class="even">
+<td><code>COHORT_STATUS</code></td>
+<td>End-of-window status</td>
+<td>code</td>
+<td><code>GRAD</code>, <code>CONT</code>, <code>DROP</code>, <code>XFER_OUT</code>, <code>EMIG</code>, <code>DEC</code></td>
+</tr>
+<tr class="odd">
+<td><code>DIPLOMA_TYPE</code></td>
+<td>Diploma awarded, if any</td>
+<td>code</td>
+<td><code>REG</code> (regular), <code>ALT</code>, blank</td>
+</tr>
+<tr class="even">
+<td><code>EXIT_REASON</code></td>
+<td>Reason for exit, if any</td>
+<td>code</td>
+<td><code>T1</code> (transfer, verified), <code>E1</code> (emigrated, verified), <code>D1</code> (deceased, verified), blank</td>
+</tr>
+<tr class="odd">
+<td><code>EL_STATUS</code></td>
+<td>English learner status</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code>, <code>EX</code></td>
+</tr>
+<tr class="even">
+<td><code>SWD_FLAG</code></td>
+<td>Student with disability</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+<tr class="odd">
+<td><code>ECD_FLAG</code></td>
+<td>Economically disadvantaged</td>
+<td>code</td>
+<td><code>Y</code>, <code>N</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="input-validation-and-exception-handling" class="level3">
+<h3 class="anchored" data-anchor-id="input-validation-and-exception-handling">5.4 Input validation and exception handling</h3>
+<p>Validation runs on the input files before the analytic record is constructed (Section 6). It checks each file against the specifications in Sections 5.1–5.3 and 5.5 and across files, assigns a severity to each failure, and records every failure in the exceptions log. A <em>blocking error</em> prevents correct computation for its scope — a record, a school, or the run — and computation does not proceed for that scope until the error is resolved or a waiver is recorded. A <em>warning</em> does not prevent computation; it is logged, the run proceeds, and it may be waived with a recorded justification. This section specifies what is checked, how a failure is dispositioned, and what the exceptions log must contain. Who performs validation, and on what schedule, belongs to the operational plan and is out of scope for this excerpt.</p>
+<ol type="1">
+<li><strong>Required fields.</strong> Key and computation-critical fields are present and non-blank: on the MSL, <code>SCHOOL_ID</code>, <code>SCHOOL_LEVEL</code>, <code>TITLE_I</code>, <code>ACTIVE</code>; on the SAF, <code>STUDENT_ID</code>, <code>SCHOOL_ID</code>, <code>SUBJECT</code>, <code>TEST_STATUS</code>, <code>FAY_FLAG</code>; on the GCF, <code>STUDENT_ID</code>, <code>SCHOOL_ID</code>, <code>COHORT_YEAR</code>, <code>COHORT_STATUS</code>; on the ENR, <code>STUDENT_ID</code>, <code>SCHOOL_ID</code>, <code>ENTRY_DATE</code>. A record missing a required field is a blocking error for that record.</li>
+<li><strong>Type and format.</strong> Each field conforms to its type in Section 5: <code>STUDENT_ID</code> is 10 digits, <code>SCHOOL_ID</code> is 6 digits, <code>DISTRICT_ID</code> is 4 digits, counts are non-negative integers, dates are well-formed. A non-conforming value is a blocking error for that record.</li>
+<li><strong>Code lists.</strong> Each coded field holds a value from its closed list in Section 5 — for example <code>TEST_STATUS</code> in {<code>T</code>, <code>NT</code>, <code>ME</code>, <code>INV</code>}, <code>PERF_LEVEL</code> in {<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>}, <code>COHORT_STATUS</code> in {<code>GRAD</code>, <code>CONT</code>, <code>DROP</code>, <code>XFER_OUT</code>, <code>EMIG</code>, <code>DEC</code>}, <code>SCHOOL_LEVEL</code> in {<code>E</code>, <code>H</code>}, and the <code>Y</code>/<code>N</code> flags. A value outside its list is a blocking error for that record.</li>
+<li><strong>Within-record consistency.</strong> <code>PERF_LEVEL</code> and <code>SCALE_SCORE</code> are present when, and only when, <code>TEST_STATUS = T</code>; <code>DIPLOMA_TYPE</code> is present when <code>COHORT_STATUS = GRAD</code>; <code>EXIT_REASON</code> is present when <code>COHORT_STATUS</code> is an exit status (<code>XFER_OUT</code>, <code>EMIG</code>, <code>DEC</code>) and blank otherwise. An inconsistency is a blocking error for that record.</li>
+<li><strong>School resolution.</strong> Every <code>SCHOOL_ID</code> in the SAF and GCF resolves to an MSL record. An unresolved <code>SCHOOL_ID</code> is a blocking error for the affected records; this elaborates the active-school join in Section 6, rule 1.</li>
+<li><strong>Closed and receiving schools.</strong> A record attributed to a school with <code>ACTIVE = N</code> is valid only if that closed school resolves to a named active receiving school (Section 6, rule 10). A closed school with no resolvable receiving school is a blocking error for the affected records.</li>
+<li><strong>Key uniqueness.</strong> After duplicate attribution (Section 6, rule 2), a <code>STUDENT_ID</code> is attributed to at most one school per subject in the SAF and appears in at most one adjusted cohort in the GCF. A residual duplicate key is a blocking error until resolved.</li>
+<li><strong>Enrollment coherence.</strong> <code>FAY_FLAG</code> is derived from the Enrollment File (Section 5.5); a student’s spells are internally coherent: <code>ENTRY_DATE</code> on or before <code>EXIT_DATE</code>, no overlapping spells at the same school, and dates within the school year. Incoherent enrollment that prevents an FAY determination is a blocking error for the affected student.</li>
+<li><strong>Enrollment reconciliation.</strong> For each school, the SAF student count (tested, not tested, and exempt) reconciles to the school’s eligible enrollment within a tolerance of ±2 percent or 3 students, whichever is greater. A variance within tolerance is a warning; a variance beyond tolerance is a blocking error for the school.</li>
+<li><strong>Coverage.</strong> Every active MSL school expected to have assessment or cohort data has a corresponding record set. A missing set is a blocking error for that school unless waived with a documented reason, such as a school serving no tested grades.</li>
+<li><strong>Plausibility.</strong> A participation rate above 100 percent is a warning, recorded and resolved by the cap in Section 7.4; counts that are negative or exceed enrollment are blocking errors.</li>
+<li><strong>Disposition.</strong> Blocking errors halt computation for their scope until resolved or waived; warnings are logged and the run proceeds. A waiver requires a recorded justification; the authority to grant one belongs to the operational plan.</li>
+<li><strong>No silent drops.</strong> Every record excluded, held, corrected, or waived has an entry in the exceptions log. This log is the exceptions report referenced in Section 6, rule 1.</li>
+<li><strong>Exceptions log contents.</strong> Each entry records the file and record key(s) involved, the check that failed and its severity, the values at issue, the disposition (held, excluded, corrected, or waived), and — for a waiver — the justification and reference. The log is retained as evidence that the inputs were validated.</li>
+</ol>
+</section>
+<section id="enrollment-file-enr" class="level3">
+<h3 class="anchored" data-anchor-id="enrollment-file-enr">5.5 Enrollment File (ENR)</h3>
+<p>One record per student × school × continuous enrollment spell. Source for full-academic-year determination (Section 3) and for the attribution and continuity rules in Section 6 (rules 2, 7, 8, and 10). A student with more than one spell at the same school has more than one record (Section 6, rule 7).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+<th>Type</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>STUDENT_ID</code></td>
+<td>State student identifier</td>
+<td>char(10)</td>
+<td>10 digits</td>
+</tr>
+<tr class="even">
+<td><code>SCHOOL_ID</code></td>
+<td>School of enrollment for the spell</td>
+<td>char(6)</td>
+<td>matches MSL</td>
+</tr>
+<tr class="odd">
+<td><code>GRADE</code></td>
+<td>Grade of enrollment during the spell</td>
+<td>code</td>
+<td><code>KG</code>, <code>01</code>–<code>12</code></td>
+</tr>
+<tr class="even">
+<td><code>ENTRY_DATE</code></td>
+<td>First day of the enrollment spell</td>
+<td>date</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr class="odd">
+<td><code>EXIT_DATE</code></td>
+<td>Last day of the spell; blank if enrolled through the last day of the testing window</td>
+<td>date</td>
+<td>YYYY-MM-DD, or blank</td>
+</tr>
+<tr class="even">
+<td><code>EXIT_TYPE</code></td>
+<td>How the spell ended</td>
+<td>code</td>
+<td><code>TR</code> (transfer to another Franklin school), <code>WD</code> (withdrawal from the state system), blank if not exited</td>
+</tr>
+<tr class="odd">
+<td><code>RECEIVING_SCHOOL_ID</code></td>
+<td>School the student transferred to</td>
+<td>char(6)</td>
+<td>matches MSL when <code>EXIT_TYPE = TR</code>; blank otherwise</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="constructing-the-analytic-record" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="constructing-the-analytic-record"><span class="header-section-number">A.6</span> 6. Constructing the analytic record</h2>
+<p>These rules build the single analysis-ready record set that every indicator draws on. Apply them in order, before any indicator computation. Input validation (Section 5.4) runs before these rules; the analytic record is built only from records that pass the blocking checks or carry a recorded waiver. Inclusion rules specific to one indicator are stated in that indicator’s section, not here.</p>
+<ol type="1">
+<li><strong>Restrict to active schools.</strong> Join SAF and GCF records to MSL on <code>SCHOOL_ID</code>. Retain only records whose <code>SCHOOL_ID</code> matches an MSL record with <code>ACTIVE = Y</code>. Records that do not match an active school are written to the exceptions log and excluded pending resolution; they are not silently dropped. The validation checks that populate that log, including school resolution, are specified in Section 5.4.</li>
+<li><strong>Resolve duplicate student attribution.</strong> If a <code>STUDENT_ID</code> appears in the SAF for the same <code>SUBJECT</code> at more than one school, attribute the record to the school of longest enrollment during the school year. If enrollment length ties, attribute to the school of enrollment on the test administration date.</li>
+<li><strong>Apply FAY.</strong> Set <code>FAY_FLAG = Y</code> only where the FAY definition in Section 3 is met. Achievement uses FAY students; participation uses all eligible students (Section 7).</li>
+<li><strong>Handle invalid and exempt tests.</strong> Records with <code>TEST_STATUS = INV</code> are treated as not proficient and counted in participation. Records with <code>TEST_STATUS = ME</code> are excluded from both the proficiency numerator and the participation denominator.</li>
+<li><strong>Rounding.</strong> Carry full precision through every computation. Round only at the points named in this specification: per-subject proficiency rates and indicator scores to one decimal place, the Accountability Index to one decimal place. Round half up.</li>
+<li><strong>Minimum N and combination.</strong> If a school’s included count for an indicator is below the minimum N of 10, do not calculate that indicator for the year. For the Graduation Rate, first attempt to reach N ≥ 10 by combining up to three consecutive adjusted cohorts; suppress only if the combined cohort remains below 10.</li>
+<li><strong>Re-entry and multiple enrollment spells.</strong> A student with more than one enrollment spell at the same school during the year is treated as a single enrollment for both attribution and FAY: enrollment days are summed across spells, and the FAY gap test in Section 3 is applied to the combined gap between spells. A student who exits and later re-enters the same school is not counted twice.</li>
+<li><strong>Students full academic year at no school.</strong> A student who is eligible to test but does not meet FAY at any single school — for example, a student who moves between schools with no qualifying spell — is counted in the participation denominator at the school of enrollment on the test administration date, and is excluded from every school’s FAY-based numerator. Such a student is recorded, not dropped.</li>
+<li><strong>School level and indicator applicability.</strong> Each school is assigned <code>SCHOOL_LEVEL</code> by the band containing its highest grade served: <code>H</code> if it serves grade 12, otherwise <code>E</code>. An indicator that does not apply to a school’s grade range — the Graduation Rate at a school with no twelfth grade, Growth at a school with no tested grades 4–8 — is treated as suppressed, and its weight is rescaled under Section 10, rule 2.</li>
+<li><strong>School continuity.</strong> A school formed by opening, merger, or reconstitution receives a new <code>SCHOOL_ID</code>, carries no prior-year results or identification status, and enters the rankings in Section 11 only once it has a calculable index. A school with <code>ACTIVE = N</code> (closed) is excluded from accountability; its students are attributed to the receiving school under rule 2.</li>
+</ol>
+</section>
+<section id="indicator-academic-achievement" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="indicator-academic-achievement"><span class="header-section-number">A.7</span> 7. Indicator: Academic Achievement</h2>
+<section id="input" class="level3">
+<h3 class="anchored" data-anchor-id="input">7.1 Input</h3>
+<p>Source: SAF records attributed to the school after Section 6, both subjects. Fields consumed: <code>SCHOOL_ID</code>, <code>SUBJECT</code>, <code>TEST_STATUS</code>, <code>PERF_LEVEL</code>, <code>FAY_FLAG</code>. The school level is read from MSL but does not affect this indicator’s computation.</p>
+<p>Indicator-specific inclusion: the proficiency numerator and its base count FAY students only (<code>FAY_FLAG = Y</code>). The participation denominator counts all students eligible to test (Section 3), regardless of FAY.</p>
+</section>
+<section id="process" class="level3">
+<h3 class="anchored" data-anchor-id="process">7.2 Process</h3>
+<p>For each subject (<code>ELA</code>, <code>MATH</code>) at the school:</p>
+<ol type="1">
+<li><strong>Count the proficient.</strong> <code>PROFICIENT</code> = count of records with <code>FAY_FLAG = Y</code> and <code>PERF_LEVEL</code> in {3, 4}.</li>
+<li><strong>Count the tested base.</strong> <code>TESTED_FAY</code> = count of records with <code>FAY_FLAG = Y</code> and <code>TEST_STATUS = T</code>.</li>
+<li><strong>Compute the participation rate.</strong> <code>ELIGIBLE</code> = count of students eligible to test (Section 3). <code>PARTICIPATION</code> = (count of records with <code>TEST_STATUS = T</code>) ÷ <code>ELIGIBLE</code>.</li>
+<li><strong>Set the denominator, applying the 95% rule.</strong> If <code>PARTICIPATION</code> ≥ 0.95, <code>DENOM</code> = <code>TESTED_FAY</code>. If <code>PARTICIPATION</code> &lt; 0.95, <code>DENOM</code> = max(<code>TESTED_FAY</code>, round(0.95 × <code>ELIGIBLE</code>)). The 95% floor prevents low participation from inflating the proficiency rate.</li>
+<li><strong>Compute the subject proficiency rate.</strong> <code>RATE_subject</code> = 100 × <code>PROFICIENT</code> ÷ <code>DENOM</code>. Suppress the subject if <code>DENOM</code> &lt; 10.</li>
+<li><strong>Combine subjects.</strong> <code>ACHIEVEMENT_SCORE</code> = mean(<code>RATE_ELA</code>, <code>RATE_MATH</code>), computed on unrounded subject rates, then rounded to one decimal. If exactly one subject is calculable, the indicator equals that subject’s rate; if neither is calculable, the indicator is suppressed.</li>
+</ol>
+</section>
+<section id="output" class="level3">
+<h3 class="anchored" data-anchor-id="output">7.3 Output</h3>
+<p><code>ACHIEVEMENT_SCORE</code> (0–100), handed off to classification (Section 10) at the weight in Section 2.</p>
+</section>
+<section id="edge-cases" class="level3">
+<h3 class="anchored" data-anchor-id="edge-cases">7.4 Edge cases</h3>
+<ul>
+<li><strong>Repeated test attempts.</strong> If a student has more than one <code>T</code> record for the same subject at the same school, count the student once, using the record with the highest <code>PERF_LEVEL</code>. Multiple administrations do not inflate the numerator or the tested base.</li>
+<li><strong>Participation above 100%.</strong> If more students record <code>TEST_STATUS = T</code> than are counted as eligible — for instance, students who enrolled and tested after the window opened — cap <code>PARTICIPATION</code> at 1.00 before applying the 95% rule in step 4.</li>
+<li><strong>No tested grades.</strong> If a school serves none of the tested grades for a subject, that subject is not applicable; if neither subject is testable, the indicator is suppressed and its weight rescaled under Section 10, rule 2.</li>
+</ul>
+</section>
+<section id="worked-example-franklin-high-school-school_id-410071" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-franklin-high-school-school_id-410071">7.5 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</h3>
+<p><code>ELIGIBLE</code> = 224 (both subjects).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Subject</th>
+<th>Records <code>T</code></th>
+<th><code>TESTED_FAY</code></th>
+<th><code>PROFICIENT</code></th>
+<th>Participation</th>
+<th>95% floor = round(0.95 × 224)</th>
+<th><code>DENOM</code></th>
+<th><code>RATE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ELA</td>
+<td>210</td>
+<td>208</td>
+<td>116</td>
+<td>210 ÷ 224 = 93.75%</td>
+<td>213</td>
+<td>max(208, 213) = 213</td>
+<td>100 × 116 ÷ 213 = 54.5</td>
+</tr>
+<tr class="even">
+<td>MATH</td>
+<td>205</td>
+<td>203</td>
+<td>99</td>
+<td>205 ÷ 224 = 91.52%</td>
+<td>213</td>
+<td>max(203, 213) = 213</td>
+<td>100 × 99 ÷ 213 = 46.5</td>
+</tr>
+</tbody>
+</table>
+<p>Both subjects fall below 95% participation, so the 95% floor sets the denominator in each case. Combined on unrounded rates: (54.4601 + 46.4789) ÷ 2 = 50.4695.</p>
+<p><strong><code>ACHIEVEMENT_SCORE</code> = 50.5.</strong></p>
+</section>
+</section>
+<section id="indicator-four-year-graduation-rate" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="indicator-four-year-graduation-rate"><span class="header-section-number">A.8</span> 8. Indicator: Four-Year Graduation Rate</h2>
+<section id="input-1" class="level3">
+<h3 class="anchored" data-anchor-id="input-1">8.1 Input</h3>
+<p>Source: GCF records for the adjusted cohort attributed to the school after Section 6. Fields consumed: <code>SCHOOL_ID</code>, <code>COHORT_YEAR</code>, <code>COHORT_STATUS</code>, <code>DIPLOMA_TYPE</code>, <code>EXIT_REASON</code>. This indicator applies to high schools only (<code>SCHOOL_LEVEL = H</code>).</p>
+</section>
+<section id="process-1" class="level3">
+<h3 class="anchored" data-anchor-id="process-1">8.2 Process</h3>
+<ol type="1">
+<li><strong>Establish the entering cohort.</strong> Identify all students whose <code>COHORT_YEAR</code> is the cohort under report (first-time grade 9 entrants four years prior).</li>
+<li><strong>Adjust the cohort.</strong> Add students who transferred into the cohort. Remove students with a verified exit: <code>EXIT_REASON</code> in {<code>T1</code>, <code>E1</code>, <code>D1</code>} (verified transfer to another diploma-granting school, verified emigration, verified death). Students who dropped out or remain continuing are <em>not</em> removed. <code>ADJ_COHORT</code> = entrants + transfers in − verified exits.</li>
+<li><strong>Count graduates.</strong> <code>GRADUATES</code> = count of <code>ADJ_COHORT</code> members with <code>COHORT_STATUS = GRAD</code> and <code>DIPLOMA_TYPE = REG</code>, awarded on or before August 31 of the fourth year. Alternate diplomas (<code>DIPLOMA_TYPE = ALT</code>) do not count as graduates for this indicator.</li>
+<li><strong>Apply minimum N.</strong> If <code>ADJ_COHORT</code> &lt; 10, combine up to three consecutive adjusted cohorts (Section 6, rule 6) before suppressing.</li>
+<li><strong>Compute the rate.</strong> <code>GRAD_SCORE</code> = 100 × <code>GRADUATES</code> ÷ <code>ADJ_COHORT</code>, rounded to one decimal.</li>
+</ol>
+</section>
+<section id="output-1" class="level3">
+<h3 class="anchored" data-anchor-id="output-1">8.3 Output</h3>
+<p><code>GRAD_SCORE</code> (0–100), handed off to classification (Section 10) at the weight in Section 2. The rate is also carried, unrounded, to identification (Section 11), which applies a graduation-rate floor.</p>
+</section>
+<section id="edge-cases-1" class="level3">
+<h3 class="anchored" data-anchor-id="edge-cases-1">8.4 Edge cases</h3>
+<ul>
+<li><strong>Summer graduates.</strong> A cohort member who earns a regular diploma after the spring term but on or before August 31 of the fourth year counts as a graduate (step 3).</li>
+<li><strong>Transfers into the cohort.</strong> A student who transfers in after grade 9 entry joins the adjusted cohort matching the student’s first-time grade 9 entry, not the year of transfer.</li>
+<li><strong>Continuing students.</strong> A cohort member still enrolled after four years (<code>COHORT_STATUS = CONT</code>) remains in the adjusted cohort and is not a graduate; the student may count in a later five- or six-year rate, which this indicator does not compute.</li>
+<li><strong>Combined cohorts.</strong> When cohorts are combined to reach minimum N (step 4), pool the numerator and denominator across the combined years — <code>GRAD_SCORE</code> = 100 × (Σ graduates) ÷ (Σ adjusted cohorts) — rather than averaging the annual rates.</li>
+<li><strong>High school without a graduating cohort.</strong> A school assigned <code>SCHOOL_LEVEL = H</code> that has not yet enrolled a fourth-year cohort has no calculable rate; the indicator is suppressed and its weight rescaled under Section 10, rule 2.</li>
+</ul>
+</section>
+<section id="worked-example-franklin-high-school-school_id-410071-1" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-franklin-high-school-school_id-410071-1">8.5 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First-time grade 9 entrants (cohort)</td>
+<td>250</td>
+</tr>
+<tr class="even">
+<td>Transfers in</td>
+<td>+ 18</td>
+</tr>
+<tr class="odd">
+<td>Verified transfers out (<code>T1</code>)</td>
+<td>− 22</td>
+</tr>
+<tr class="even">
+<td>Verified emigration (<code>E1</code>)</td>
+<td>− 3</td>
+</tr>
+<tr class="odd">
+<td>Verified death (<code>D1</code>)</td>
+<td>− 1</td>
+</tr>
+<tr class="even">
+<td><strong>Adjusted cohort</strong></td>
+<td><strong>242</strong></td>
+</tr>
+<tr class="odd">
+<td>Graduates, regular diploma, ≤ 4 years</td>
+<td>205</td>
+</tr>
+</tbody>
+</table>
+<p><code>GRAD_SCORE</code> = 100 × 205 ÷ 242 = 84.7107.</p>
+<p><strong><code>GRAD_SCORE</code> = 84.7.</strong></p>
+</section>
+</section>
+<section id="indicators-not-played-out-in-this-excerpt" class="level2" data-number="A.9">
+<h2 data-number="A.9" class="anchored" data-anchor-id="indicators-not-played-out-in-this-excerpt"><span class="header-section-number">A.9</span> 9. Indicators not played out in this excerpt</h2>
+<p>Academic Growth, Progress in English Language Proficiency, and Chronic Absenteeism are specified in the full system document under the same input → process → output structure used in Sections 7 and 8: each names the fields it consumes from Section 5, builds on the analytic record from Section 6, applies the minimum N from Section 3, and emits a 0–100 indicator score. They are not computed here. For the classification example in Section 10, Franklin High School’s scores on the two applicable to it are taken as given:</p>
+<ul>
+<li>Progress in English Language Proficiency: <code>ELP_SCORE</code> = 62.0</li>
+<li>Chronic Absenteeism: <code>CA_SCORE</code> = 70.0</li>
+</ul>
+</section>
+<section id="classification" class="level2" data-number="A.10">
+<h2 data-number="A.10" class="anchored" data-anchor-id="classification"><span class="header-section-number">A.10</span> 10. Classification</h2>
+<section id="input-2" class="level3">
+<h3 class="anchored" data-anchor-id="input-2">10.1 Input</h3>
+<p>The indicator scores for the school: <code>ACHIEVEMENT_SCORE</code> (Section 7), <code>GRAD_SCORE</code> (Section 8), and, as given inputs here, <code>ELP_SCORE</code> and <code>CA_SCORE</code> (Section 9). The school level is read from MSL to select the weight set.</p>
+</section>
+<section id="process-2" class="level3">
+<h3 class="anchored" data-anchor-id="process-2">10.2 Process</h3>
+<ol type="1">
+<li><strong>Select weights.</strong> Use the column in Section 2 matching the school’s <code>SCHOOL_LEVEL</code> as assigned in Section 6, rule 9. Indicators not applicable to the school’s grade range are treated as suppressed in rule 2.</li>
+<li><strong>Handle suppressed indicators.</strong> If any indicator is suppressed (Section 6, rule 6), set its weight to zero and rescale the remaining weights to sum to 1.00: <code>weight_i_rescaled</code> = <code>weight_i</code> ÷ (sum of weights of calculable indicators). A school must have at least two calculable indicators to receive an index; otherwise it is held for review and rated by the alternate procedure in the full document.</li>
+<li><strong>Compute the Accountability Index.</strong> <code>INDEX</code> = Σ (<code>weight_i</code> × <code>score_i</code>) over calculable indicators, using indicator scores rounded to one decimal, then round the index to one decimal.</li>
+<li><strong>Assign the rating.</strong> Apply the cut points in Section 2.</li>
+<li><strong>Boundary values.</strong> A school whose index equals a cut-point boundary takes the higher rating, consistent with the half-open intervals in Section 2 — an index of exactly 67.0 is four stars.</li>
+</ol>
+</section>
+<section id="output-2" class="level3">
+<h3 class="anchored" data-anchor-id="output-2">10.3 Output</h3>
+<p><code>INDEX</code> (0–100) and the five-star rating, handed off to identification (Section 11).</p>
+</section>
+<section id="worked-example-franklin-high-school-school_id-410071-2" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-franklin-high-school-school_id-410071-2">10.4 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</h3>
+<p>High-school weights: Achievement 0.35, Graduation 0.35, ELP 0.15, Chronic Absenteeism 0.15. All four indicators calculable, so no rescaling.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Score</th>
+<th>Weight</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Academic Achievement</td>
+<td>50.5</td>
+<td>0.35</td>
+<td>17.675</td>
+</tr>
+<tr class="even">
+<td>Four-Year Graduation Rate</td>
+<td>84.7</td>
+<td>0.35</td>
+<td>29.645</td>
+</tr>
+<tr class="odd">
+<td>Progress in ELP</td>
+<td>62.0</td>
+<td>0.15</td>
+<td>9.300</td>
+</tr>
+<tr class="even">
+<td>Chronic Absenteeism</td>
+<td>70.0</td>
+<td>0.15</td>
+<td>10.500</td>
+</tr>
+<tr class="odd">
+<td><strong>Accountability Index</strong></td>
+<td></td>
+<td></td>
+<td><strong>67.12 → 67.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>INDEX</code> = 67.1. Against Section 2, 67.0 ≤ 67.1 &lt; 80.0.</p>
+<p><strong>Summative rating = ★★★★ (4 stars).</strong></p>
+</section>
+</section>
+<section id="identification" class="level2" data-number="A.11">
+<h2 data-number="A.11" class="anchored" data-anchor-id="identification"><span class="header-section-number">A.11</span> 11. Identification</h2>
+<section id="input-3" class="level3">
+<h3 class="anchored" data-anchor-id="input-3">11.1 Input</h3>
+<p>For each school: <code>INDEX</code> and rating (Section 10), the unrounded four-year graduation rate (Section 8), <code>TITLE_I</code> status (MSL), and the same indicator computations run on each accountability subgroup. Identification runs on a three-year cycle; the current cycle identifies CSI and ATSI, with TSI evaluated annually.</p>
+</section>
+<section id="process-3" class="level3">
+<h3 class="anchored" data-anchor-id="process-3">11.2 Process</h3>
+<ol type="1">
+<li><strong>Establish the CSI index threshold.</strong> Rank all Title I schools by <code>INDEX</code>. The CSI index threshold for the cycle is the index value at the 5th percentile of that ranking. For SY 2025–26 the threshold is <strong>38.0</strong> (illustrative).</li>
+<li><strong>Identify CSI.</strong> A school is identified for CSI if either: (a) it is a Title I school with <code>INDEX</code> ≤ the CSI index threshold; or (b) it is any high school with a four-year graduation rate below <strong>67.0%</strong>.</li>
+<li><strong>Identify ATSI.</strong> A school is identified for ATSI if any accountability subgroup, evaluated on its own across the indicators, would meet the CSI index threshold of rule 1.</li>
+<li><strong>Identify TSI.</strong> A school is identified for TSI if any accountability subgroup is consistently underperforming, defined as a subgroup index at or below the CSI index threshold in each of two consecutive years. TSI is evaluated annually.</li>
+<li><strong>Exit.</strong> A CSI school exits when, at the next identification cycle, its <code>INDEX</code> exceeds the CSI index threshold and (if identified under rule 2b) its graduation rate is at or above 67.0%. An ATSI school exits when the identified subgroup exceeds the threshold for two consecutive years.</li>
+<li><strong>CSI applicability.</strong> Rule 2(a) applies only to Title I schools. Rule 2(b) applies to any high school with a calculable graduation rate, whether or not it is Title I. A non-Title-I school without a graduation rate cannot be identified for CSI and is evaluated only for TSI and ATSI.</li>
+<li><strong>Boundary and ties at the threshold.</strong> All schools with <code>INDEX</code> ≤ the CSI index threshold are identified under rule 2(a); when schools tie at the threshold value, the identified set may exceed five percent of Title I schools.</li>
+<li><strong>Insufficient history and new schools.</strong> TSI under rule 4 requires two consecutive years of subgroup results; a school or subgroup without two years is not eligible for TSI in the current year but remains subject to single-year ATSI (rule 3) and CSI (rule 2). A first-year school with no calculable index is not ranked for the threshold in rule 1 and carries no prior identification status. A school held for review under Section 10 (fewer than two calculable indicators) is not ranked under rule 2(a) but remains subject to rule 2(b) if it is a high school with a calculable graduation rate.</li>
+</ol>
+</section>
+<section id="output-3" class="level3">
+<h3 class="anchored" data-anchor-id="output-3">11.3 Output</h3>
+<p>An identification status for each school — <code>CSI</code>, <code>TSI</code>, <code>ATSI</code>, or none — recorded against the school and carried to reporting.</p>
+</section>
+<section id="worked-example-franklin-high-school-school_id-410071-3" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-franklin-high-school-school_id-410071-3">11.4 Worked example — Franklin High School (<code>SCHOOL_ID</code> 410071)</h3>
+<ul>
+<li>Rule 2a: Franklin High is Title I, <code>INDEX</code> = 67.1, threshold = 38.0. 67.1 &gt; 38.0 → not CSI on the index basis.</li>
+<li>Rule 2b: four-year graduation rate = 84.7% ≥ 67.0% → not CSI on the graduation basis.</li>
+<li>Rules 3–4: no accountability subgroup at Franklin High meets the threshold in the cycle, and none is consistently underperforming across two years (subgroup detail in the full report).</li>
+</ul>
+<p><strong>Identification status = none.</strong></p>
+</section>
+</section>
+<section id="second-worked-example-birchwood-high-school-school_id-410412" class="level2" data-number="A.12">
+<h2 data-number="A.12" class="anchored" data-anchor-id="second-worked-example-birchwood-high-school-school_id-410412"><span class="header-section-number">A.12</span> 12. Second worked example — Birchwood High School (<code>SCHOOL_ID</code> 410412)</h2>
+<p>Birchwood High School is a small Title I high school. It exercises the paths the Franklin High example does not: an indicator suppressed for minimum N and the resulting weight rescaling (Sections 6 and 10), a graduation cohort below minimum N requiring combination across years (Section 8), and identification through the graduation-rate floor where the index threshold alone would not identify the school (Section 11). As in Section 9, the Chronic Absenteeism score is taken as given (<code>CA_SCORE</code> = 45.0).</p>
+<p><strong>Academic Achievement (Section 7).</strong> <code>ELIGIBLE</code> = 38.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Subject</th>
+<th>Records <code>T</code></th>
+<th><code>TESTED_FAY</code></th>
+<th><code>PROFICIENT</code></th>
+<th>Participation</th>
+<th>95% floor = round(0.95 × 38)</th>
+<th><code>DENOM</code></th>
+<th><code>RATE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ELA</td>
+<td>35</td>
+<td>34</td>
+<td>9</td>
+<td>35 ÷ 38 = 92.1%</td>
+<td>36</td>
+<td>max(34, 36) = 36</td>
+<td>100 × 9 ÷ 36 = 25.0</td>
+</tr>
+<tr class="even">
+<td>MATH</td>
+<td>34</td>
+<td>33</td>
+<td>7</td>
+<td>34 ÷ 38 = 89.5%</td>
+<td>36</td>
+<td>max(33, 36) = 36</td>
+<td>100 × 7 ÷ 36 = 19.4</td>
+</tr>
+</tbody>
+</table>
+<p>Both subjects fall below 95% participation; the floor sets each denominator. Combined on unrounded rates: (25.0000 + 19.4444) ÷ 2 = 22.2222. <strong><code>ACHIEVEMENT_SCORE</code> = 22.2.</strong></p>
+<p><strong>Four-Year Graduation Rate (Section 8).</strong> The single-year adjusted cohort is 8, below the minimum N of 10, so three consecutive cohorts are combined (Section 8, step 4; Section 6, rule 6) and the numerator and denominator are pooled (Section 8.4):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cohort</th>
+<th>Adjusted cohort</th>
+<th>Regular graduates ≤ 4 years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Current year</td>
+<td>8</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Prior year</td>
+<td>9</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Two years prior</td>
+<td>9</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td><strong>Pooled</strong></td>
+<td><strong>26</strong></td>
+<td><strong>16</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>GRAD_SCORE</code> = 100 × 16 ÷ 26 = 61.5385. <strong><code>GRAD_SCORE</code> = 61.5.</strong> The combined cohort (26) clears the minimum N, so the indicator is not suppressed.</p>
+<p><strong>Progress in English Language Proficiency (Section 9).</strong> Birchwood enrolls 6 English learners, below the minimum N of 10. The indicator is not calculated; its weight is rescaled in classification.</p>
+<p><strong>Classification (Section 10).</strong> High-school weights are Achievement 0.35, Graduation 0.35, ELP 0.15, Chronic Absenteeism 0.15. ELP is suppressed, so its weight is set to zero and the index is the calculable-weighted sum divided by the calculable-weight total of 0.85 (Section 10, rule 2).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Score</th>
+<th>Weight</th>
+<th>Weight × Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Academic Achievement</td>
+<td>22.2</td>
+<td>0.35</td>
+<td>7.770</td>
+</tr>
+<tr class="even">
+<td>Four-Year Graduation Rate</td>
+<td>61.5</td>
+<td>0.35</td>
+<td>21.525</td>
+</tr>
+<tr class="odd">
+<td>Progress in ELP</td>
+<td>suppressed (6 &lt; 10)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Chronic Absenteeism</td>
+<td>45.0</td>
+<td>0.15</td>
+<td>6.750</td>
+</tr>
+<tr class="odd">
+<td><strong>Calculable total</strong></td>
+<td></td>
+<td><strong>0.85</strong></td>
+<td><strong>36.045</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>INDEX</code> = 36.045 ÷ 0.85 = 42.4059. <strong><code>INDEX</code> = 42.4.</strong> Against Section 2, 41.0 ≤ 42.4 &lt; 54.0. <strong>Summative rating = ★★ (2 stars).</strong></p>
+<p><strong>Identification (Section 11).</strong></p>
+<ul>
+<li>Rule 2(a): Birchwood is Title I, <code>INDEX</code> = 42.4, threshold = 38.0. 42.4 &gt; 38.0 → not CSI on the index basis.</li>
+<li>Rule 2(b): four-year graduation rate = 61.5% &lt; 67.0% → <strong>CSI on the graduation basis.</strong></li>
+<li>Rules 3–4: every accountability subgroup at Birchwood falls below the minimum N, so no subgroup is evaluated for ATSI or TSI.</li>
+</ul>
+<p><strong>Identification status = CSI</strong> (graduation-rate floor). Birchwood shows the two CSI bases are independent: a school above the index threshold can still be identified through the graduation floor — the case the floor exists to catch.</p>
+<p><strong>Trace.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Input consumed</th>
+<th>Output emitted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Academic Achievement (§7)</td>
+<td>SAF: 38 eligible; ELA 9/36, Math 7/36 after 95% rule</td>
+<td><code>ACHIEVEMENT_SCORE</code> = 22.2</td>
+</tr>
+<tr class="even">
+<td>Four-Year Graduation Rate (§8)</td>
+<td>GCF: single cohort 8 &lt; 10, three cohorts pooled to 26, 16 graduates</td>
+<td><code>GRAD_SCORE</code> = 61.5</td>
+</tr>
+<tr class="odd">
+<td>Progress in ELP (§9)</td>
+<td>6 English learners &lt; minimum N</td>
+<td>suppressed</td>
+</tr>
+<tr class="even">
+<td>Classification (§10)</td>
+<td>22.2, 61.5, CA 45.0; ELP weight rescaled (÷ 0.85)</td>
+<td><code>INDEX</code> = 42.4 → ★★</td>
+</tr>
+<tr class="odd">
+<td>Identification (§11)</td>
+<td><code>INDEX</code> 42.4 &gt; 38.0; grad rate 61.5% &lt; 67%</td>
+<td>Status = CSI (graduation floor)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="production-calendar-and-roles" class="level2" data-number="A.13">
+<h2 data-number="A.13" class="anchored" data-anchor-id="production-calendar-and-roles"><span class="header-section-number">A.13</span> 13. Production calendar and roles</h2>
+<p>This section is the operational layer of the specification: it states <em>who</em> carries out each step and <em>when</em> — the responsibilities and timing deferred from the computation rules in Sections 5.4 through 11. In a larger program this layer may be maintained as a companion operational plan rather than inside the specification; it is included here so the excerpt is complete. Dates are illustrative for SY 2025–26 and are set each year by the Office of Accountability.</p>
+<section id="roles" class="level3">
+<h3 class="anchored" data-anchor-id="roles">13.1 Roles</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Districts and schools</td>
+<td>Submit and verify enrollment, demographic, and graduation-cohort data by the input deadlines; review the preliminary run and file data corrections during the review window.</td>
+</tr>
+<tr class="even">
+<td>Assessment vendor</td>
+<td>Deliver final, scored assessment files to the FDE by the assessment-delivery deadline.</td>
+</tr>
+<tr class="odd">
+<td>Office of Accountability</td>
+<td>Owns this specification; assembles inputs, runs validation, and computes indicators, classification, and identification.</td>
+</tr>
+<tr class="even">
+<td>Lead analyst</td>
+<td>Executes the preliminary and production runs from this specification and prepares results for replication and review.</td>
+</tr>
+<tr class="odd">
+<td>Independent replicator</td>
+<td>Reproduces the production run independently and confirms matching per the quality-control practices in the full document.</td>
+</tr>
+<tr class="even">
+<td>Accountability Director</td>
+<td>Approves validation waivers (Section 5.4, rule 12), accepts the reasonableness review, and authorizes sign-off, lockdown, and release.</td>
+</tr>
+<tr class="odd">
+<td>Data governance and IT</td>
+<td>Maintains secure file transfer and the systems on which the inputs and results reside; controls access.</td>
+</tr>
+<tr class="even">
+<td>Communications and Title I office</td>
+<td>Publishes results and interpretive materials; receives questions, error reports, and appeals.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="production-calendar" class="level3">
+<h3 class="anchored" data-anchor-id="production-calendar">13.2 Production calendar</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Milestone</th>
+<th>Responsible role</th>
+<th>Target date</th>
+<th>Precondition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Enrollment and demographic files final</td>
+<td>Districts and schools</td>
+<td>2026-06-30</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Graduation-cohort file final</td>
+<td>Districts and schools</td>
+<td>2026-07-15</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Scored assessment files delivered</td>
+<td>Assessment vendor</td>
+<td>2026-07-15</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Input validation complete (Section 5.4)</td>
+<td>Office of Accountability</td>
+<td>2026-07-24</td>
+<td>All input files received</td>
+</tr>
+<tr class="odd">
+<td>Preliminary (dry) run; data review window opens</td>
+<td>Lead analyst; districts and schools</td>
+<td>2026-08-03</td>
+<td>Blocking validation errors resolved or waived</td>
+</tr>
+<tr class="even">
+<td>Data review window closes; corrections submitted</td>
+<td>Districts and schools</td>
+<td>2026-08-21</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Revalidation of corrections complete</td>
+<td>Office of Accountability</td>
+<td>2026-08-28</td>
+<td>Corrections received</td>
+</tr>
+<tr class="even">
+<td>Production (official) run</td>
+<td>Lead analyst</td>
+<td>2026-09-04</td>
+<td>Corrections revalidated; no open blocking errors</td>
+</tr>
+<tr class="odd">
+<td>Independent replication and matching</td>
+<td>Independent replicator</td>
+<td>2026-09-11</td>
+<td>Production run complete</td>
+</tr>
+<tr class="even">
+<td>Reasonableness review</td>
+<td>Office of Accountability; Accountability Director</td>
+<td>2026-09-18</td>
+<td>Replication matched</td>
+</tr>
+<tr class="odd">
+<td>Sign-off and lockdown</td>
+<td>Accountability Director</td>
+<td>2026-09-23</td>
+<td>Reasonableness review accepted</td>
+</tr>
+<tr class="even">
+<td>Public release</td>
+<td>Communications and Title I office</td>
+<td>2026-09-30</td>
+<td>Results locked</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sequencing-rules" class="level3">
+<h3 class="anchored" data-anchor-id="sequencing-rules">13.3 Sequencing rules</h3>
+<ol type="1">
+<li><strong>Validation gates the run.</strong> No run — preliminary or production — begins until every blocking validation error (Section 5.4) is resolved or carries a recorded waiver.</li>
+<li><strong>The preliminary run is provisional.</strong> Results from the preliminary run are shared only for the data review window and are never released as final; they carry the provisional status of Section 5.4 until the production run is signed off.</li>
+<li><strong>Corrections re-enter at validation.</strong> A data correction accepted during the review window re-enters the process at validation (Section 5.4) and is carried into the production run; any school affected by an unresolved correction remains provisional.</li>
+<li><strong>Replication gates review.</strong> Reasonableness review begins only after the independent replicator’s results match the production run to the standard in the quality-control practices.</li>
+<li><strong>Sign-off gates release.</strong> No result is released until the Accountability Director signs off and the results are locked. This operationalizes the governance rule in Section 4 that no result is reported except from a numbered, dated version of this specification.</li>
+<li><strong>Waivers.</strong> A validation waiver (Section 5.4, rule 12) is approved by the Accountability Director and recorded in the exceptions log with its justification before the affected scope proceeds.</li>
+</ol>
+</section>
+</section>
+<section id="appendix.-end-to-end-trace-franklin-high-school-school_id-410071" class="level2" data-number="A.14">
+<h2 data-number="A.14" class="anchored" data-anchor-id="appendix.-end-to-end-trace-franklin-high-school-school_id-410071"><span class="header-section-number">A.14</span> Appendix. End-to-end trace, Franklin High School (<code>SCHOOL_ID</code> 410071)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Input consumed</th>
+<th>Output emitted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Academic Achievement (§7)</td>
+<td>SAF: 224 eligible; ELA 116/213, Math 99/213 after 95% rule</td>
+<td><code>ACHIEVEMENT_SCORE</code> = 50.5</td>
+</tr>
+<tr class="even">
+<td>Four-Year Graduation Rate (§8)</td>
+<td>GCF: adjusted cohort 242, 205 regular graduates</td>
+<td><code>GRAD_SCORE</code> = 84.7</td>
+</tr>
+<tr class="odd">
+<td>Classification (§10)</td>
+<td>50.5, 84.7, ELP 62.0, CA 70.0 at HS weights</td>
+<td><code>INDEX</code> = 67.1 → ★★★★</td>
+</tr>
+<tr class="even">
+<td>Identification (§11)</td>
+<td><code>INDEX</code> 67.1, grad rate 84.7%, Title I, subgroups</td>
+<td>Status = none</td>
+</tr>
+</tbody>
+</table>
+<p>Each stage consumes the prior stage’s output and emits the next stage’s input; the data file specifications in Section 5 and the analytic record in Section 6 are the shared foundation every stage reads from.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./appendix_b_scaling_specs.html" class="pagination-link" aria-label="State Summative Assessment Scaling Specifications — Grades 6–8 ELA">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">State Summative Assessment Scaling Specifications — Grades 6–8 ELA</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

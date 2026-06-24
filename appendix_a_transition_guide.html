@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>State Assessment Director — Transition Guide – Building Robust, Reproducible State Analytic Workflows</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendix_b_scaling_specs.html" rel="next">
+<link href="./03_ai_in_the_workflow.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d5d78c9e45e9a5253a6059031ce5ea1b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix_a_transition_guide.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix_a_transition_guide.html">State Assessment Director — Transition Guide</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Building Robust, Reproducible State Analytic Workflows</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_vision.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vision</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./02_framing_and_approaches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Framing and Approaches</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02a_accountability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accountability Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02b_internal_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Internal State Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_ai_in_the_workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generative AI in the Workflow</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_a_transition_guide.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">State Assessment Director — Transition Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_b_scaling_specs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State Summative Assessment Scaling Specifications — Grades 6–8 ELA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix_c_state_of_franklin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">State of Franklin — School Accountability System</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#contents" id="toc-contents" class="nav-link active" data-scroll-target="#contents">Contents</a></li>
+  <li><a href="#role-overview" id="toc-role-overview" class="nav-link" data-scroll-target="#role-overview">1. Role Overview</a></li>
+  <li><a href="#the-assessment-system-at-a-glance" id="toc-the-assessment-system-at-a-glance" class="nav-link" data-scroll-target="#the-assessment-system-at-a-glance">2. The Assessment System at a Glance</a></li>
+  <li><a href="#the-reporting-workstreams" id="toc-the-reporting-workstreams" class="nav-link" data-scroll-target="#the-reporting-workstreams">3. The Reporting Workstreams</a></li>
+  <li><a href="#annual-assessment-cycle-calendar" id="toc-annual-assessment-cycle-calendar" class="nav-link" data-scroll-target="#annual-assessment-cycle-calendar">4. Annual Assessment Cycle &amp; Calendar</a></li>
+  <li><a href="#key-relationships-stakeholders" id="toc-key-relationships-stakeholders" class="nav-link" data-scroll-target="#key-relationships-stakeholders">5. Key Relationships &amp; Stakeholders</a>
+  <ul class="collapse">
+  <li><a href="#internal" id="toc-internal" class="nav-link" data-scroll-target="#internal">Internal</a></li>
+  <li><a href="#external" id="toc-external" class="nav-link" data-scroll-target="#external">External</a></li>
+  <li><a href="#advisory-groups" id="toc-advisory-groups" class="nav-link" data-scroll-target="#advisory-groups">Advisory groups</a></li>
+  <li><a href="#districts-federal-partners" id="toc-districts-federal-partners" class="nav-link" data-scroll-target="#districts-federal-partners">Districts &amp; federal partners</a></li>
+  </ul></li>
+  <li><a href="#vendor-contract-management" id="toc-vendor-contract-management" class="nav-link" data-scroll-target="#vendor-contract-management">6. Vendor &amp; Contract Management</a>
+  <ul class="collapse">
+  <li><a href="#operating-principles-the-transferable-core" id="toc-operating-principles-the-transferable-core" class="nav-link" data-scroll-target="#operating-principles-the-transferable-core">Operating principles (the transferable core)</a></li>
+  </ul></li>
+  <li><a href="#funding-grants-management" id="toc-funding-grants-management" class="nav-link" data-scroll-target="#funding-grants-management">7. Funding &amp; Grants Management</a></li>
+  <li><a href="#policy-legal-landscape" id="toc-policy-legal-landscape" class="nav-link" data-scroll-target="#policy-legal-landscape">8. Policy &amp; Legal Landscape</a></li>
+  <li><a href="#technical-measurement-essentials-leaders-depth" id="toc-technical-measurement-essentials-leaders-depth" class="nav-link" data-scroll-target="#technical-measurement-essentials-leaders-depth">9. Technical &amp; Measurement Essentials (leader’s depth)</a>
+  <ul class="collapse">
+  <li><a href="#the-validity-spine" id="toc-the-validity-spine" class="nav-link" data-scroll-target="#the-validity-spine">9.1 The validity spine</a></li>
+  <li><a href="#design-development-equating" id="toc-design-development-equating" class="nav-link" data-scroll-target="#design-development-equating">9.2 Design, development &amp; equating</a></li>
+  <li><a href="#english-language-proficiency-elp-specifics" id="toc-english-language-proficiency-elp-specifics" class="nav-link" data-scroll-target="#english-language-proficiency-elp-specifics">9.3 English language proficiency (ELP) specifics</a></li>
+  <li><a href="#achievement-levels-growth-and-score-reporting-the-part-people-find-hardest" id="toc-achievement-levels-growth-and-score-reporting-the-part-people-find-hardest" class="nav-link" data-scroll-target="#achievement-levels-growth-and-score-reporting-the-part-people-find-hardest">9.4 Achievement levels, growth, and score reporting (the part people find hardest)</a></li>
+  <li><a href="#reporting-interpretation" id="toc-reporting-interpretation" class="nav-link" data-scroll-target="#reporting-interpretation">9.5 Reporting &amp; interpretation</a></li>
+  <li><a href="#building-a-new-program-in-development" id="toc-building-a-new-program-in-development" class="nav-link" data-scroll-target="#building-a-new-program-in-development">9.6 Building a new program (in development)</a></li>
+  <li><a href="#data-reconciliation-participation-the-operational-backbone-of-scoring" id="toc-data-reconciliation-participation-the-operational-backbone-of-scoring" class="nav-link" data-scroll-target="#data-reconciliation-participation-the-operational-backbone-of-scoring">9.7 Data reconciliation &amp; participation (the operational backbone of scoring)</a></li>
+  </ul></li>
+  <li><a href="#the-federal-peer-review-roadmap" id="toc-the-federal-peer-review-roadmap" class="nav-link" data-scroll-target="#the-federal-peer-review-roadmap">10. The Federal Peer Review Roadmap</a></li>
+  <li><a href="#institutional-knowledge-lessons-learned" id="toc-institutional-knowledge-lessons-learned" class="nav-link" data-scroll-target="#institutional-knowledge-lessons-learned">11. Institutional Knowledge &amp; Lessons Learned</a></li>
+  <li><a href="#first-30-60-90-days" id="toc-first-30-60-90-days" class="nav-link" data-scroll-target="#first-30-60-90-days">12. First 30 / 60 / 90 Days</a>
+  <ul class="collapse">
+  <li><a href="#first-30-orient-and-secure-access" id="toc-first-30-orient-and-secure-access" class="nav-link" data-scroll-target="#first-30-orient-and-secure-access">First 30 — orient and secure access</a></li>
+  <li><a href="#first-60-go-deep-on-the-live-work" id="toc-first-60-go-deep-on-the-live-work" class="nav-link" data-scroll-target="#first-60-go-deep-on-the-live-work">First 60 — go deep on the live work</a></li>
+  <li><a href="#first-90-own-the-cycle-and-the-contingencies" id="toc-first-90-own-the-cycle-and-the-contingencies" class="nav-link" data-scroll-target="#first-90-own-the-cycle-and-the-contingencies">First 90 — own the cycle and the contingencies</a></li>
+  </ul></li>
+  <li><a href="#key-resources-documentation" id="toc-key-resources-documentation" class="nav-link" data-scroll-target="#key-resources-documentation">13. Key Resources &amp; Documentation</a></li>
+  <li><a href="#tracking-the-open-work" id="toc-tracking-the-open-work" class="nav-link" data-scroll-target="#tracking-the-open-work">14. Tracking the Open Work</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix_a_transition_guide.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix_a_transition_guide.html">State Assessment Director — Transition Guide</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-appendix-a" class="quarto-section-identifier">State Assessment Director — Transition Guide</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>A generic framework for capturing institutional knowledge during a leadership handoff</em></p>
+<blockquote class="blockquote">
+<p><strong>About this template</strong></p>
+<p>This is a <strong>de-identified framework</strong> for documenting a state assessment program so that leadership knowledge does not walk out the door during a transition. It is organized the way an actual handoff guide would be — adapt each section to your own programs, vendors, org chart, and timelines. It assumes a reader who knows education but may be new to <em>state-level</em> assessment, so technical terms are defined on first use.</p>
+<p><strong>How to use it.</strong> Treat the section structure as the durable part and the content as prompts. For each program and workstream, fill in three things: <em>what it is, who owns it, and what decision needs the state’s sign-off.</em> Mark anything unverified so your successor knows what still needs confirming.</p>
+</blockquote>
+<section id="contents" class="level2">
+<h2 class="anchored" data-anchor-id="contents">Contents</h2>
+<ol type="1">
+<li>Role Overview</li>
+<li>The Assessment System at a Glance</li>
+<li>The Reporting Workstreams</li>
+<li>Annual Assessment Cycle &amp; Calendar</li>
+<li>Key Relationships &amp; Stakeholders</li>
+<li>Vendor &amp; Contract Management</li>
+<li>Funding &amp; Grants Management</li>
+<li>Policy &amp; Legal Landscape</li>
+<li>Technical &amp; Measurement Essentials</li>
+<li>The Federal Peer Review Roadmap</li>
+<li>Institutional Knowledge &amp; Lessons Learned</li>
+<li>First 30 / 60 / 90 Days</li>
+<li>Key Resources &amp; Documentation</li>
+<li>Tracking the Open Work</li>
+</ol>
+</section>
+<section id="role-overview" class="level2">
+<h2 class="anchored" data-anchor-id="role-overview">1. Role Overview</h2>
+<p><strong>What the role is.</strong> The Assessment Director leads the state’s student-assessment unit and is accountable for the <strong>comprehensive assessment system</strong> — the suite of statewide tests aligned to the state’s content standards that meets state and federal requirements — plus the technical evidence, reporting, and stakeholder support that make those tests defensible and usable. The orienting principle in most programs: <em>the primary purpose of assessment is to serve learning.</em></p>
+<p>The job is <strong>part program manager, part contract manager, part translator.</strong> A single week can include overseeing a testing window, reviewing a vendor’s psychometric report, preparing a federal submission, briefing leadership, answering a district’s question, and explaining a score scale to teachers. The director need not be a psychometrician but must be <strong>conversant enough in measurement</strong> to ask vendors and the technical advisory committee the right questions and to judge the quality of what comes back (§9).</p>
+<p><strong>Where it sits (typical structure).</strong> The unit usually lives within an academic or programs division, reporting up a chain such as: <em>Assessment Director → a Senior Manager over academic outcomes → a Chief Program Officer → a Deputy Superintendent → the (often elected) State Superintendent.</em> The director leads a small team of role-based specialists — the general summative assessment, special populations (alternate and ELP), science, the high-school test, test security, and a national-assessment coordinator.</p>
+<p><strong>A key structural fact.</strong> In many agencies the <strong>data team sits in a different division</strong> (IT / data operations). That makes the assessment-data relationship — reconciliation, federal data reporting, score files — <strong>cross-divisional</strong>, dependent on a working partnership rather than a direct reporting line. Identify and invest in that relationship early (§5, §11).</p>
+<p><strong>What the director is accountable for:</strong></p>
+<ul>
+<li>The integrity and on-time operation of every assessment — administration, scoring, reporting.</li>
+<li>The <strong>technical defensibility</strong> of the system — the evidence trail supporting score interpretations and uses, sufficient to pass federal peer review.</li>
+<li><strong>Federal compliance</strong> — peer-review submissions, federal data-reporting checks, and grant-reporting obligations.</li>
+<li><strong>Vendor and contract oversight</strong> — ensuring contractors deliver quality, not just completion.</li>
+<li><strong>Stakeholder communication</strong> — interpretive materials, training, and guidance for districts, schools, and teachers.</li>
+<li><strong>Continuous improvement</strong> — carrying lessons, risks, and follow-up studies forward year to year.</li>
+</ul>
+<p><strong>The transition reality.</strong> Expect to be operational before you feel ready; onboarding for this role typically begins mid-stream. The most important early move is to <strong>identify which submissions, windows, and deadlines are live right now</strong> (§4, §7, §10) and to secure the technical support and documentation to meet them.</p>
+<p><strong>The meeting rhythm.</strong> The role carries a fairly fixed cadence — weekly team and vendor check-ins, bi-weekly psychometric and data-partnership meetings, monthly field communications, periodic board presentations, and twice-yearly technical-advisory-committee meetings. Vendor and consortium touchpoints are frequent and mostly recurring, so the scarce commodity is <strong>unstructured time for strategic work</strong> (peer review, the standards transition, reporting decisions). Guard it deliberately.</p>
+</section>
+<section id="the-assessment-system-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="the-assessment-system-at-a-glance">2. The Assessment System at a Glance</h2>
+<p>A state assessment system is a <em>set</em> of tests, each with its own subjects, grades, delivery model, and federal-review status. A quick-reference table like the one below — adapted to your programs — orients a newcomer fast.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Assessment type</strong></th>
+<th><strong>Subjects / purpose</strong></th>
+<th><strong>Grades / population</strong></th>
+<th><strong>Delivery model</strong></th>
+<th><strong>Status notes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>General summative</td>
+<td>Math &amp; ELA</td>
+<td>3–8 (+ once in HS)</td>
+<td>State vendor on a testing platform</td>
+<td>Core accountability test, given once each spring</td>
+</tr>
+<tr class="even">
+<td>High-school test</td>
+<td>Math, ELA, science</td>
+<td>11</td>
+<td>National test vendor</td>
+<td>Often a recognized college-readiness test as the HS indicator</td>
+</tr>
+<tr class="odd">
+<td>Operational science</td>
+<td>Science</td>
+<td>One grade per span</td>
+<td>State vendor</td>
+<td>Required once per grade span (elem / middle / high)</td>
+</tr>
+<tr class="even">
+<td>Alternate assessments</td>
+<td>Math, ELA, science</td>
+<td>3–8 &amp; HS span</td>
+<td>Multi-state consortium</td>
+<td>For students with significant cognitive disabilities (SwSCD)</td>
+</tr>
+<tr class="odd">
+<td>English language proficiency (ELP)</td>
+<td>Listening, speaking, reading, writing</td>
+<td>K–12 ELs</td>
+<td>Multi-state consortium</td>
+<td>Annual ELP assessment for English learners</td>
+</tr>
+<tr class="even">
+<td>National sampled (e.g., NAEP)</td>
+<td>Reading &amp; math</td>
+<td>4, 8, 12 (sampled)</td>
+<td>Federal</td>
+<td>Not state-built; state coordinates participation when sampled</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key terms.</strong></p>
+<ul>
+<li><strong>Consortium assessment:</strong> a test owned and maintained by a multi-state consortium; the state adopts and administers it while the consortium produces much of the technical and peer-review material — reducing, but not eliminating, the state’s lift.</li>
+<li><strong>SwSCD:</strong> student with significant cognitive disabilities — the population for alternate assessments.</li>
+</ul>
+</section>
+<section id="the-reporting-workstreams" class="level2">
+<h2 class="anchored" data-anchor-id="the-reporting-workstreams">3. The Reporting Workstreams</h2>
+<p>Turning student responses into results that reach the right audiences is usually <strong>not one pipeline but several</strong>, each with <strong>different owners, systems, and sometimes different business rules.</strong> A common surprise for new directors is that the unit <strong>owns</strong> part of this, <strong>supports</strong> another part, and only <strong>hands off</strong> the rest. Three typical workstreams:</p>
+<ul>
+<li><strong>Vendor-platform reporting</strong> — the first results educators and families see come <strong>directly from vendor platforms</strong>, not the state: in-platform educator and score reports, plus family reports, distributed with district help. Largely vendor-operated; the state supplies interpretive materials and training. This is the <strong>fastest</strong> channel.</li>
+<li><strong>The state reporting dashboard</strong> — a public-facing statewide data system the unit often runs <strong>hands-on, end to end</strong>: after reconciliation (§9.7), each assessment’s cleaned summative file is loaded and reported against a single point-in-time enrollment snapshot. This frequently runs as a <strong>small loop</strong> among the director, a data lead, and an analyst — a thin staffing model that is a real continuity risk (§11).</li>
+<li><strong>The accountability system</strong> — results also feed the state’s ESSA accountability system, typically a <strong>separate workstream the unit supports rather than owns</strong>, with uptake handled by a different data / IT group.</li>
+</ul>
+<p><strong>The critical caution:</strong> dashboard rules and accountability rules are <strong>not always identical</strong> — the same scores can be treated slightly differently for public reporting versus accountability (for example, how participation is handled). <em>Do not assume a number shown on the public dashboard is the number used in accountability.</em> The leader’s takeaway: <strong>always know which workstream you are in</strong>, and protect the small number of people the middle two depend on.</p>
+</section>
+<section id="annual-assessment-cycle-calendar" class="level2">
+<h2 class="anchored" data-anchor-id="annual-assessment-cycle-calendar">4. Annual Assessment Cycle &amp; Calendar</h2>
+<p>State assessment runs on an annual cycle of decisions made <em>before, during, and after</em> each window — some technical (blueprints, calibration, equating, scoring, reliability), some operational (administration readiness, data quality, reporting), and some interpretive (how results are communicated and used). A useful way to organize the year is a <strong>phase-by-phase planning spine</strong> grouped into four workstreams. Not every phase fires every year — some are annual maintenance, some periodic, and some event-based (standard setting, a redesign, a new item type).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Workstream</strong></th>
+<th><strong>What it covers</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Design &amp; development</td>
+<td>Purpose / claims → content specs &amp; blueprint → item specs → item development &amp; review → pilot → field test → item analysis &amp; model selection → form assembly &amp; pre-administration design</td>
+</tr>
+<tr class="even">
+<td>Administration &amp; scoring</td>
+<td>Administration readiness (go / no-go) → operational window → scoring, data processing &amp; QA</td>
+</tr>
+<tr class="odd">
+<td>Evidence, reporting &amp; documentation</td>
+<td>Post-administration system-health analysis → standard setting / refresh as needed → reporting &amp; interpretation → technical documentation &amp; peer review</td>
+</tr>
+<tr class="even">
+<td>Improvement &amp; governance</td>
+<td>Continuous improvement &amp; cross-program coordination → contract governance &amp; oversight</td>
+</tr>
+</tbody>
+</table>
+<p>For each phase, ask the same three questions: <strong>What evidence should this produce? Who is responsible? What decision needs the state’s sign-off?</strong> A “minimum viable” year produces six artifacts: a purpose-and-claims memo, a blueprint / spec approval record, an administration-readiness checklist, a post-administration system-health evidence packet, a reporting / interpretation review, and a documentation calendar.</p>
+<p><strong>Calendar layers to maintain.</strong> Keep three calendars current and reconcile them against each other: (1) <strong>published testing windows</strong> by assessment; (2) a <strong>training &amp;</strong>** communication calendar** of the touchpoints where results and interpretive materials reach the field — the pre-service summer window is the highest-leverage moment to reach teachers; and (3) the <strong>data-and-reporting calendar</strong> — vendor file deliveries, reconciliation, dashboard release, and the hard federal data-reporting deadlines. Publish windows with a “subject to change” note and confirm the current-year version before planning around them.</p>
+</section>
+<section id="key-relationships-stakeholders" class="level2">
+<h2 class="anchored" data-anchor-id="key-relationships-stakeholders">5. Key Relationships &amp; Stakeholders</h2>
+<p>State assessment is a relationship business. The director sits at the center of internal partners (some in other divisions), external vendors and consortia, a technical advisory committee, educator advisory groups, districts, and federal partners.</p>
+<section id="internal" class="level3">
+<h3 class="anchored" data-anchor-id="internal">Internal</h3>
+<ul>
+<li><strong>The Senior Manager</strong> (the director’s supervisor) — typically owns the broader unit and often the federal grant’s annual reports.</li>
+<li><strong>The assessment team</strong> — role-based specialists: the general summative assessment; special populations (alternate + ELP); the high-school test; test security / management (security, observations, field communications, coordinator accounts, invoicing); a national-assessment coordinator; and a unit project manager (help-desk inbox, invoicing, scheduling).</li>
+<li><strong>Data operations</strong> (often a <em>different division</em>) — score-file reconciliation, federal and state reporting, and the scripts used to reconcile test records and incidents. Frequently under-documented — prioritize a walk-through early (§11).</li>
+<li><strong>Content-standards staff</strong> — own standards-alignment crosswalks and content guidance; partners on any standards update.</li>
+<li><strong>Federal programs</strong> (Title I / III), <strong>special education</strong> (alternate + ELP populations and IEP / 504 teams), <strong>finance and procurement</strong> (grant spend-down, contracts, grant-system access), and <strong>IT / data</strong> (platforms, secure portals, reporting systems).</li>
+</ul>
+</section>
+<section id="external" class="level3">
+<h3 class="anchored" data-anchor-id="external">External</h3>
+<ul>
+<li><strong>Assessment vendors</strong> — for the general summative assessment, the operational science test, and the high-school test (items, forms, scoring, score reports, interpretive guides, platform delivery).</li>
+<li><strong>Consortia</strong> — for alternate assessments and ELP; they produce much of the technical and peer-review material and will run analyses on request.</li>
+<li><strong>A technical / psychometric support contractor</strong> — peer-review support, growth-model interpretation, alignment audits, and general advice; often the single most valuable external relationship for the hard technical lifts.</li>
+<li><strong>Independent study contractors</strong> — for example, an external alignment study with rater panels reviewing items against standards.</li>
+</ul>
+</section>
+<section id="advisory-groups" class="level3">
+<h3 class="anchored" data-anchor-id="advisory-groups">Advisory groups</h3>
+<ul>
+<li><strong>Technical Advisory Committee (TAC)</strong> — the external panel of measurement experts that reviews the technical quality of the state’s assessments; the director (or a designee) serves as liaison. See below.</li>
+<li><strong>Educator advisory committees</strong> — standing groups of educators consulted on reporting and implementation; a practical channel for testing report changes with the field. A teacher-leader cohort can double as a feedback audience for new reports and materials.</li>
+</ul>
+</section>
+<section id="districts-federal-partners" class="level3">
+<h3 class="anchored" data-anchor-id="districts-federal-partners">Districts &amp; federal partners</h3>
+<ul>
+<li><strong>Districts</strong> — test administration is run by system and building test coordinators who manage accounts, rostering, devices, and incident reporting; a help desk supports them.</li>
+<li><strong>The USED program contact</strong> — your point of contact for peer-review submissions and grant reporting. Maintain a written correspondence trail and <strong>confirm in writing which submissions are due in which windows</strong> — expected schedules shift, so re-confirm before any transition.</li>
+</ul>
+<p><strong>Getting value from the TAC.</strong> A typical TAC is a handful of members (often around six) plus facilitators, holding terminal degrees and collectively spanning large-scale design, psychometrics, assessment of students with disabilities and of English learners, classroom and performance assessment, culturally responsive assessment, technology and AI in assessment, and federal requirements. Members serve staggered multi-year terms, are retained as independent consultants (often through the technical-support contractor) on a per-diem honorarium, sign confidentiality and conflict-of-interest agreements, and meet at least once in person plus additional remote sessions each year. <strong>The TAC is most useful when members get decision-relevant evidence in advance and are asked to weigh in on specific decisions</strong> — bring open items as concrete questions with proposed evidence attached.</p>
+</section>
+</section>
+<section id="vendor-contract-management" class="level2">
+<h2 class="anchored" data-anchor-id="vendor-contract-management">6. Vendor &amp; Contract Management</h2>
+<p>The director manages multiple projects and contracts so that program goals are met as cost-effectively as possible, working within the state’s procurement and financial systems. Maintain a simple <strong>contract register</strong> — vendor, scope, term, renewal / amendment timing, and funding source — and review it on a schedule.</p>
+<section id="operating-principles-the-transferable-core" class="level3">
+<h3 class="anchored" data-anchor-id="operating-principles-the-transferable-core">Operating principles (the transferable core)</h3>
+<ul>
+<li><strong>Scope and duration are flexible; funding usually is not.</strong> Contracts can often be amended over nearly any duration — the binding constraint is typically the <strong>funding source and its spend-down deadline</strong>, not the contract. Always scope amendments against the relevant grant’s timeline.</li>
+<li><strong>Buy the support you cannot walk into cold.</strong> Federal peer review and growth-model interpretation are the areas where external technical support is usually essential. Scope these deliberately and well ahead of deadlines.</li>
+<li><strong>Evaluate deliverables for quality, not just completion.</strong> A vendor “delivering” a report is not the same as delivering <em>defensible evidence.</em> Distinguish the two in every review.</li>
+<li><strong>Make the vendor provide the solution.</strong> When a vendor raises a problem, the professional expectation is a <em>structured recommendation</em> — not handing the decision back to the state. Hold that line.</li>
+<li><strong>Require process documentation.</strong> Insist that vendors document all processes, plans, timelines, responsibilities, and contingencies for every operational activity.</li>
+<li><strong>Lean on consortia.</strong> Consortia will produce materials and analyses on request; use that capacity for resubmissions rather than rebuilding it in-house.</li>
+</ul>
+<p><strong>Procurement vehicles.</strong> States use different vehicles for different programs, and knowing which applies matters at renewal: <strong>sole source</strong> (common for a uniquely qualified vendor; defensible as long as it is not contested); <strong>intergovernmental / inter-agency agreements</strong> (common for university-connected consortia); and <strong>competitive RFPs</strong> (used where required). Full RFPs are <strong>rare</strong> for an assessment unit — often only one in a director’s tenure — which is exactly why the skill atrophies between cycles. When an RFP <em>is</em> required, start writing it <strong>at least a year out</strong>; a rushed RFP locks in gaps for the life of the contract.</p>
+</section>
+</section>
+<section id="funding-grants-management" class="level2">
+<h2 class="anchored" data-anchor-id="funding-grants-management">7. Funding &amp; Grants Management</h2>
+<p><strong>Federal competitive assessment grants.</strong> Much state assessment innovation is funded through federal <strong>competitive grants for state assessments</strong> (authorized under ESEA). These awards fund specific build-outs — such as a new assessment build-out or a new science system — and carry firm obligation deadlines.</p>
+<p><strong>Critical facts that generalize:</strong></p>
+<ul>
+<li><strong>Spend-down deadlines are hard.</strong> Funds must be obligated or spent by a fixed date; plan contract amendments and scope expansions around it.</li>
+<li><strong>Grant reporting may not be the director’s job.</strong> In many agencies the <strong>Senior Manager owns the grant</strong> — including the required <strong>Annual Performance Reports</strong> — while the director needs <strong>visibility</strong> into those reports and the reporting calendar. Know where they live and when they are due; do not assume you author them.</li>
+<li><strong>Get added to federal grant systems early.</strong> The new director should be added to the federal grant-award notifications and the grants-management system so funding notices reach the right person. Without this, notifications go astray.</li>
+<li><strong>Plan the funding contingency.</strong> Grant funding for innovation is finite; at some point the state must <strong>decide to pay for the work or stop.</strong> The usual mechanism is a <strong>legislative budget request</strong> folded into the regular budget process rather than a standalone bill. Treat continued funding for assessment work — development, technical support, peer-review support — as a strategic priority to carry into the budget process, not an optional add-on.</li>
+<li><strong>Know the funding mix.</strong> Assessment contracts typically draw on a <strong>mix</strong> of federal assessment funds, state general fund, special-education funds, and program-specific sources. Obligation rules and deadlines differ by source — know which source each activity sits on before scoping changes.</li>
+</ul>
+</section>
+<section id="policy-legal-landscape" class="level2">
+<h2 class="anchored" data-anchor-id="policy-legal-landscape">8. Policy &amp; Legal Landscape</h2>
+<p>The director needs a working grasp of the relevant federal and state laws, how policy gets made, and the political dynamics around assessment and accountability.</p>
+<p><strong>Federal frame (universal).</strong> ESSA / Title I requires annual statewide assessment in <strong>reading / ELA and math (grades 3–8 and once in high school)</strong>, <strong>science once per grade span</strong>, an <strong>English language proficiency</strong> assessment for English learners, and <strong>alternate assessments</strong> for students with the most significant cognitive disabilities. Every operational assessment used for accountability must pass <strong>federal peer review</strong> (§10). Score interpretations must be <strong>defensible against their intended uses</strong> — the validity argument is the through-line of the entire program. Native-language assessment obligations attach when a single language is present “to a significant extent.”</p>
+<p><strong>State frame (adapt to your state).</strong> Content standards typically run through a defined statutory process — the chief recommends standards to the state board, with administrative rules governing the review schedule, curriculum and assessment, and participation. A current <strong>standards update</strong>, if one is underway, often drives item-development and peer-review work. <strong>Participation is generally mandatory</strong> — with or without accommodations, or via the alternate assessment — and the federal <strong>95% participation</strong> requirement applies to all students and each subgroup. Where the chief is <strong>elected</strong>, assessment work operates in a politically visible environment; coordinate public messaging with leadership.</p>
+<p><strong>How assessments feed accountability.</strong> Most ESSA systems rest largely on the assessments this role owns. A typical indicator framework:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Indicator</strong></th>
+<th><strong>Measure</strong></th>
+<th><strong>Applies to</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Academic achievement</td>
+<td>Proficiency on the general math / ELA assessment; the HS test for high school</td>
+<td>All</td>
+</tr>
+<tr class="even">
+<td>Academic growth</td>
+<td>Year-over-year normalized improvement, student by student</td>
+<td>K–8</td>
+</tr>
+<tr class="odd">
+<td>English learner progress</td>
+<td>Progress on the ELP assessment</td>
+<td>Schools above an EL-count threshold</td>
+</tr>
+<tr class="even">
+<td>Graduation</td>
+<td>Four-year adjusted cohort rate</td>
+<td>High schools</td>
+</tr>
+<tr class="odd">
+<td>School quality / student success</td>
+<td>Attendance, science proficiency, college / career readiness, program quality</td>
+<td>All (varies by level)</td>
+</tr>
+</tbody>
+</table>
+<p>Schools are differentiated into comprehensive, targeted, or universal support. <em>Implication for the director:</em> assessment timing, data quality, and clear proficiency / growth definitions directly affect accountability determinations — errors or ambiguities here have consequences well beyond the test.</p>
+<p><strong>Landscape dynamics (handled neutrally).</strong> Innovative assessment models that are unfamiliar to many audiences require <strong>ongoing work on stakeholder understanding and buy-in</strong>, and external messaging should be careful and coordinated. When educators say a test “isn’t reliable,” they often mean <em>it does not match what they are teaching</em> — a content-alignment and communication problem as much as a technical one. A related credibility trap: when a commercial interim test shows a student “on track” while the state test shows the same student below proficient, the state test’s credibility suffers. Plan cross-assessment interpretation support, not just better reports. Districts vary widely in readiness; the remedy is repeatedly returning to purpose and ensuring state–district coherence.</p>
+</section>
+<section id="technical-measurement-essentials-leaders-depth" class="level2">
+<h2 class="anchored" data-anchor-id="technical-measurement-essentials-leaders-depth">9. Technical &amp; Measurement Essentials (leader’s depth)</h2>
+<p>You do not need to <em>run</em> these analyses, but you must be able to <strong>interpret them, question them, and explain them</strong> to non-technical audiences. This is the leader-level version — enough to hold your own with vendors and the TAC.</p>
+<section id="the-validity-spine" class="level3">
+<h3 class="anchored" data-anchor-id="the-validity-spine">9.1 The validity spine</h3>
+<p>Everything connects back to one idea: <strong>validity is about the interpretations and uses of scores, not the test itself</strong>, and <strong>validation is an ongoing process</strong> of accumulating evidence — not a one-time check. For every report or decision, be ready to answer: <em>What claim are we making? What evidence supports it? What does this score</em> not <em>support?</em></p>
+<ul>
+<li><strong>Reliability</strong> = consistency and precision of scores (across forms, raters, occasions, and internal consistency). Different reliability types use different methods and are not interchangeable.</li>
+<li><strong>Fairness</strong> = accessibility and appropriateness for all students, pursued through bias / sensitivity review, <strong>accommodations</strong> (adjust access <em>without</em> changing the construct — e.g., extended time, Braille, text-to-speech) versus <strong>modifications</strong> (which change what is measured), and representativeness. Fairness evidence is population-specific and accumulates over time — which is why gaps like <strong>un-field-tested accommodated forms</strong> are a live concern.</li>
+<li><strong>Security</strong> protects score validity: physical and digital security, proctoring, honest reporting, and transparency.</li>
+</ul>
+</section>
+<section id="design-development-equating" class="level3">
+<h3 class="anchored" data-anchor-id="design-development-equating">9.2 Design, development &amp; equating</h3>
+<ul>
+<li><strong>Blueprint &amp;</strong>** alignment** — the plan mapping items to standards and cognitive levels; the backbone of content validity. Independent <strong>alignment studies</strong> and <strong>desk audits</strong> commonly surface <strong>depth-of-knowledge (DOK)</strong> issues (too many low-DOK items, or targets set too low). Document any alignment study’s <strong>independence limitations</strong> clearly (for example, whether panels had access to vendor metadata).</li>
+<li><strong>Item types &amp;</strong>** tradeoffs** — selected-response (efficient, but a weak proxy for deeper skills), constructed-response (richer, costlier to score), technology-enhanced (promising, still maturing). Test design is optimization under constraints.</li>
+<li><strong>Field testing &amp;</strong>** form refresh** — sustaining an annual item-refresh rate requires <strong>more field testing than teams often plan for</strong>. Accommodated and trans-adapted forms (Spanish, ASL, Braille) are sometimes <strong>not field-tested</strong> — a recognized gap that needs a clear evaluation process <em>before</em> operational use.</li>
+<li><strong>Equating — moving from post- to pre-equating</strong> — programs often intend to move from post-equating to pre-equating. An <strong>equating plan</strong> should be appended to the technical manual, covering the process, the timeline (with TAC review and explicit state sign-off), item-parameter-<strong>drift</strong> flagging rules, the review process for flagged items, and a <strong>test-security / exposure plan</strong>. Removing anchor items under pre-equating is a high-stakes decision.</li>
+<li><strong>Standard setting / cut scores</strong> — placing performance-level thresholds (Angoff, Bookmark, Body of Work), triggered by a new assessment, a redesign, or a policy change.</li>
+</ul>
+</section>
+<section id="english-language-proficiency-elp-specifics" class="level3">
+<h3 class="anchored" data-anchor-id="english-language-proficiency-elp-specifics">9.3 English language proficiency (ELP) specifics</h3>
+<p>Identification and exit are typically standardized statewide — starting with a home-language survey and an ELP screener within a set enrollment window, assessing four domains (listening, speaking, reading, writing), with defined screener and <strong>exit / reclassification thresholds</strong>. When new cut scores are pending from a consortium standard-setting, <strong>do not change exit criteria mid-year</strong> — run the normal criteria off prior-year data, then revisit through the proper standard-setting and validation process. Exit criteria are the most stakeholder-sensitive piece; handle changes carefully and communicate clearly.</p>
+</section>
+<section id="achievement-levels-growth-and-score-reporting-the-part-people-find-hardest" class="level3">
+<h3 class="anchored" data-anchor-id="achievement-levels-growth-and-score-reporting-the-part-people-find-hardest">9.4 Achievement levels, growth, and score reporting (the part people find hardest)</h3>
+<p>This is where most interpretive trouble lives.</p>
+<ul>
+<li><strong>Achievement levels</strong> — the summative score typically places each student into a small number of achievement levels (for example, two below proficiency and two at or above), set through a standard-setting process with educators. Be precise about how scale scores, performance levels, and any sub-scores relate to one another in each report, and remember that a cut score is a point estimate surrounded by measurement error — students just above and just below a cut are not meaningfully different.</li>
+<li><strong>Growth models</strong> — alongside status (proficiency on the annual test), most states report a <strong>year-over-year growth measure</strong> that compares a student’s current-year score to prior years — commonly a student growth percentile or a value-added / normalized-change model. Know what it does and does not say: it describes change relative to peers or to an expected trajectory, <strong>not</strong> absolute proficiency, so a student can be low-performing but high-growth (or the reverse). Keep status and growth clearly distinct in reporting, and lean on multiple years where available rather than a single year-to-year jump.</li>
+<li><strong>Appropriate use (state it plainly).</strong> Educators want growth data for intervention grouping, program evaluation, and goal-setting, and tend to trust whatever threshold a product labels “on track.” Be explicit about boundaries: growth data can reasonably <strong>track progress toward proficiency</strong> and <strong>evaluate whether interventions work at the program level</strong>, but is <strong>not</strong> a basis for high-stakes individual placement. Use <strong>multiple sources</strong> for consequential decisions and address cross-assessment differences directly.</li>
+</ul>
+</section>
+<section id="reporting-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="reporting-interpretation">9.5 Reporting &amp; interpretation</h3>
+<p>Reports must be clear about <strong>what scores do and do not mean</strong>, accessible, and aligned to intended uses — with performance levels, scale scores, percentiles, <strong>confidence intervals</strong> (to convey measurement error), and growth. Vendors produce base interpretive guides (student / classroom / school / district / overview); the state typically adds the <strong>“digestible” materials people actually use</strong> (including short explainer videos). <strong>Timeliness is a recurring improvement target</strong> — when operational data arrive months before scores are released, shortening that gap is high-value work. A clean <strong>release sequence</strong> — standard-setting memo → policy review with leadership → TAC review → board materials → score release → reconciliation → dashboard load → embargoed district preview → public release with a press release and webinar → board data presentation — is a useful template, with simple, confident talking points prepared <em>before</em> the public sees the numbers.</p>
+</section>
+<section id="building-a-new-program-in-development" class="level3">
+<h3 class="anchored" data-anchor-id="building-a-new-program-in-development">9.6 Building a new program (in development)</h3>
+<p>A new program (for example, a new science assessment) often evolves from an ambitious initial design to a more <strong>differentiated design</strong> as practical realities surface — such as subjects taught in variable sequences across districts. Watch-items that generalize: keep any <strong>instructional strand</strong> (optional classroom resources, professional learning) conceptually separate from the <strong>accountability strand</strong> (the assessment that counts); release classroom-facing materials as <strong>non-secure</strong> as quickly as possible so teachers can map them to curriculum; run a <strong>genuine pilot</strong> (purposive sampling, real teacher engagement, and a written plan for what the pilot data will decide) rather than just building an item bank; and develop <strong>instructionally meaningful reporting</strong> beyond raw right / wrong.</p>
+</section>
+<section id="data-reconciliation-participation-the-operational-backbone-of-scoring" class="level3">
+<h3 class="anchored" data-anchor-id="data-reconciliation-participation-the-operational-backbone-of-scoring">9.7 Data reconciliation &amp; participation (the operational backbone of scoring)</h3>
+<p>Between a student sitting a test and a defensible score landing in a report sits a substantial, recurring data process — among the most consequential and least visible work the unit does. Govern it with <strong>living business-rule documents</strong> (record reconciliation and end-of-year participation) and treat them as things to finish and protect.</p>
+<ul>
+<li><strong>Record reconciliation</strong> ensures each student is scored on the right records and that exclusions are applied correctly, using <strong>special-circumstance / exclusion codes</strong> (medical exemptions, recently-arrived English learners, alternate-eligible students, off-grade or duplicate testing, mobility, security incidents). It runs in a fixed sequence across roles and <strong>across divisions</strong> (assessment + data operations), hinges on tight coordination with vendor and platform file deliveries — and the memory of <em>why</em> particular cases are coded a certain way often lives in staff heads.</li>
+<li><strong>End-of-year participation</strong> assigns every student a status per subject (participant / non-participant / ineligible) that drives reporting and the <strong>participation-rate</strong> calculation, combining vendor data files with an enrollment snapshot under a fixed rule set (including an attemptedness threshold for a valid score). In a school <strong>below 95% participation</strong>, non-participants are typically assigned “not proficient.”</li>
+<li><strong>Run it across every program, and build in QC.</strong> The same logic must run for each program against a single point-in-time snapshot, with files arriving on a rolling basis — so build the process once on the best-documented program and produce an <strong>omnibus procedure with program-specific exceptions.</strong> Two common weaknesses to fix: <strong>QC is often not yet built into these processes</strong>, and the work frequently runs through a <strong>single analyst</strong> — a real continuity risk (§11).</li>
+</ul>
+</section>
+</section>
+<section id="the-federal-peer-review-roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="the-federal-peer-review-roadmap">10. The Federal Peer Review Roadmap</h2>
+<p><strong>Peer review</strong> is the USED process by which a state demonstrates, with evidence, that each assessment meets federal requirements. It follows the <strong>2018 federal peer-review guidance</strong>, which organizes evidence into <strong>seven sections of critical elements (numbered 1.1 through 7.3):</strong> (1) Statewide System of Standards and Assessments, (2) Assessment System Operations, (3) Technical Quality – Validity, (4) Technical Quality – Other, (5) Inclusion of All Students, (6) Academic Achievement Standards and Reporting, and (7) Locally Selected Nationally Recognized High School Assessments (if applicable). Sections 1–6 carry <strong>about 30 critical elements</strong> for a general academic-content assessment; Section 7 adds three more only if a locally-selected HS assessment is used. <strong>You cannot improvise this</strong> — engage technical and consortium support early, keep meticulous documentation, and treat it as a multi-month effort.</p>
+<p><strong>How determinations work.</strong> Each element comes back at a level along the lines of <strong>partially meets → substantially meets → meets:</strong> <em>meets</em> = no further action; <em>substantially meets</em> = largely there, some follow-up remains; <em>partially meets</em> = more substantial follow-up required. A reviewer letter lists the additional evidence USED wants; <strong>what you resubmit and when depends on that letter and its timeline.</strong> Confirm the exact rating labels with your program contact — informal usage differs from official terms.</p>
+<p><strong>Standards updates and the “substantial change” question.</strong> When content standards are updated, whether the change rises to a <strong>“substantial change”</strong> requiring full resubmission should be resolved <strong>empirically, not assumed.</strong> A standard-by-standard <strong>match analysis</strong> — categorizing each standard as exact match, full (conceptually equivalent) match, partial match, no match, or off-grade — drives the answer: a high match rate (for example, 90% or more) means the existing item pool can largely be retained, while lower rates trigger targeted item development. Build crosswalks and get ahead of likely peer-review feedback with DOK and alignment follow-ups.</p>
+<p><strong>Submission scheduling.</strong> Track your own resubmission needs alongside any <strong>consortium submission rotations</strong>, and <strong>confirm each cycle directly with the USED program contact, in writing.</strong> Expected schedules <strong>shift across correspondence</strong> — re-confirm before any leadership transition. Maintain a live <strong>peer-review tracker</strong> with prior submission packages, reviewer letters, and outstanding follow-up items by determination.</p>
+</section>
+<section id="institutional-knowledge-lessons-learned" class="level2">
+<h2 class="anchored" data-anchor-id="institutional-knowledge-lessons-learned">11. Institutional Knowledge &amp; Lessons Learned</h2>
+<p>The hard-won, often-undocumented insights — the part of a transition guide that is hardest to reconstruct and most worth writing down.</p>
+<ul>
+<li><strong>You will start mid-stream — secure support before you are fluent.</strong> Onboarding often begins with a live federal activity (frequently peer-review planning). Do not wait to feel expert; line up technical and consortium support and find the documentation for whatever is due next.</li>
+<li><strong>Peer review cannot be done cold.</strong> It is large, detailed, and unforgiving. Engage your technical-support contractor and the relevant consortium early; build the submission as a documented, calendared process — not a scramble.</li>
+<li><strong>Treat documentation as a year-round habit.</strong> Capture rationale (not just procedures) as decisions are made, and require vendors to do the same. Maintain a single source of truth (a shared drive) and keep it current. Strong documentation protects the program — and your successor — through transitions.</li>
+<li><strong>Keep a written trail with federal and grant contacts.</strong> Confirm in writing which submissions and reports are due in which windows, and to whom. Get added to grant-award notifications and the grants-management system immediately.</li>
+<li><strong>Extract data-reconciliation and incident knowledge early.</strong> This work runs on queries against the state student-information system, manual coding in the testing platform, and staff who remember the history of testing incidents — and it often spans a <strong>different division.</strong> Convene the data lead, any new data staff, and yourself early to finish the documentation and walk through it. A technically skilled new hire can help with tooling but will not know the incident history; that transfer has to be deliberate.</li>
+<li><strong>The biggest risk is interpretation, not computation.</strong> Plan heavy investment in plain-language materials, use cases, and appropriate-use boundaries. The pre-service window is the highest-leverage moment to reach teachers. Address cross-assessment trust gaps head-on.</li>
+<li><strong>Fix the reporting timeline.</strong> When data arrive months before scores release, that gap is too long to be useful for the next year. Map the end-to-end process with the vendor and build the equating / drift review into it as a structured checkpoint.</li>
+<li><strong>Sequence changes; do not change everything at once.</strong> Space shifts deliberately so each can be explained and absorbed.</li>
+<li><strong>Use TAC time strategically.</strong> Give the TAC decision-relevant evidence <em>in advance</em> and ask for input on specific decisions.</li>
+<li><strong>Plan for the few-people-many-roles risk.</strong> Critical functions often run through <strong>one person</strong> — the analyst who builds the reconciliation and dashboard pulls, the single dashboard loader, the coordinator who staffs the help desk. When that person leaves, undocumented processes leave with them — the predictable, routine failure mode. The antidotes: durable documentation, calendared processes, cross-training, a <strong>named backup</strong> for each single-point-of-failure role, and finally <strong>building QC into the data pipeline.</strong></li>
+</ul>
+<p><em>If there is one thing to carry forward:</em> the program’s defensibility and usability both rest on <strong>documentation and clear interpretation.</strong> Protect both relentlessly.</p>
+</section>
+<section id="first-30-60-90-days" class="level2">
+<h2 class="anchored" data-anchor-id="first-30-60-90-days">12. First 30 / 60 / 90 Days</h2>
+<section id="first-30-orient-and-secure-access" class="level3">
+<h3 class="anchored" data-anchor-id="first-30-orient-and-secure-access">First 30 — orient and secure access</h3>
+<p>Get added to grant-award notifications and the grants-management system; request logins for every operational and fiscal system (testing platforms, the student-information system, the public dashboard, secure portals, grants and fiscal systems, the shared drive). Map what is due next — live peer-review windows, grant spend-down deadlines, any pending grant application, and the current testing and reporting windows. Meet the core people (your supervisor, your specialists, the data-operations lead in the other division, content coordinators, finance and procurement, federal programs, special education, the technical-support contractor, and the TAC chair). Read the most recent TAC notes, current program documentation, and prior peer-review letters.</p>
+</section>
+<section id="first-60-go-deep-on-the-live-work" class="level3">
+<h3 class="anchored" data-anchor-id="first-60-go-deep-on-the-live-work">First 60 — go deep on the live work</h3>
+<p>Stand up the data walk-through (data lead + new data staff + you) on reconciliation and incidents. Engage support for the nearest resubmission and scope the larger one; track any standards-update match analysis. Get current on the measurement specifics (achievement levels, the growth model, and score reporting) until you can explain each plainly. Track the equating plan and the push to shorten score release. Get oriented on any program in development and its pilot. Prepare for the TAC, bringing open items as concrete questions.</p>
+</section>
+<section id="first-90-own-the-cycle-and-the-contingencies" class="level3">
+<h3 class="anchored" data-anchor-id="first-90-own-the-cycle-and-the-contingencies">First 90 — own the cycle and the contingencies</h3>
+<p>Adopt the phase-by-phase cycle as your planning spine and complete the planning / responsibility tables for priority phases. Confirm the standards-update and resubmission strategy against the latest peer-review letter and match-analysis results. Pressure-test the funding picture — spend-down on track, annual reports calendared, and a legislative contingency sketched in case grant funding is not renewed. Establish your documentation routine and a contacts directory.</p>
+</section>
+</section>
+<section id="key-resources-documentation" class="level2">
+<h2 class="anchored" data-anchor-id="key-resources-documentation">13. Key Resources &amp; Documentation</h2>
+<p>Locate and request access to the systems and documents that run the program.</p>
+<p><strong>Operational systems</strong> typically include the testing platforms (one per vendor), the state student-information system (the source for enrollment, grade, and EL data), the public reporting dashboard, secure portals, federal and state grants-management systems, a file-exchange mechanism with platform operators, a secure method for moving PII, and the unit’s task / workflow system (which often holds the contacts directory, incident sub-tasks, observation tasks, and invoice tracking).</p>
+<p><strong>Key documents</strong> to assemble or update: prior peer-review packages and reviewer letters; current technical manuals; the scoring / business-rules and equating documentation; standards crosswalks; any new-program framework and theory of action; the alignment study and desk audit; the reconciliation and participation business-rule documents (plus the recurring data files they use); interpretive guides and revised report mock-ups; a consolidated <strong>contacts directory</strong> (internal, vendors, consortia, TAC, educator committees, federal, and district coordinators); and a <strong>peer-review tracker</strong> with outstanding follow-up items by determination.</p>
+</section>
+<section id="tracking-the-open-work" class="level2">
+<h2 class="anchored" data-anchor-id="tracking-the-open-work">14. Tracking the Open Work</h2>
+<p>A transition guide is a starting point, not a finished manual. Maintain a single, prioritized <strong>action register</strong> that pulls together open items, unfinished documents, and live workstreams — overlapping deliberately with the onboarding plan. Sort each item by type — <strong>confirm</strong> (verify a fact), <strong>finish</strong> (complete a document), or <strong>advance</strong> (move a workstream) — and by priority (urgent / high-stakes in the first 30–60 days; important in the first 90; ongoing as capacity allows). Typical themes to track: access and setup, peer review, the standards transition, reporting (score reports, the growth model, interpretive materials), equating, the reporting-timeline fix, data reconciliation and QC, contracts and renewals, any program in development, governance (TAC), funding and spend-down, and policy and communications clearance.</p>
+<p><em>Generic template — contains no agency-, vendor-, or person-specific information. Replace bracketed placeholders and adapt to your own context before use.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./03_ai_in_the_workflow.html" class="pagination-link" aria-label="Generative AI in the Workflow">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Generative AI in the Workflow</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendix_b_scaling_specs.html" class="pagination-link" aria-label="State Summative Assessment Scaling Specifications — Grades 6–8 ELA">
+        <span class="nav-page-text">State Summative Assessment Scaling Specifications — Grades 6–8 ELA</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
